@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 -36 840 948" role="img" aria-label="Super Four"><title>Super Four</title><defs>
+ <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="830">
+  <stop offset="0" stop-color="#fff07a"/><stop offset=".18" stop-color="#ffd12e"/>
+  <stop offset=".55" stop-color="#f3a81b"/><stop offset=".8" stop-color="#ffc62e"/>
+  <stop offset="1" stop-color="#e8921a"/></linearGradient>
+ <linearGradient id="goldtxt" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fff27c"/><stop offset=".5" stop-color="#ffd23a"/>
+  <stop offset="1" stop-color="#f0a21c"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6e8ec"/>
+  <stop offset="1" stop-color="#aeb2ba"/></linearGradient>
+ <linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="0" y1="320" x2="0" y2="460">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b7bbc3"/></linearGradient>
+ <radialGradient id="panel" cx=".5" cy=".42" r=".65">
+  <stop offset="0" stop-color="#3a3b3f"/><stop offset="1" stop-color="#232427"/></radialGradient>
+</defs>
+<g fill="#d3d6db" stroke="#d3d6db" stroke-linejoin="round"><path d="M175 192 H350 V128 H650 V192 H825 V640 L500 836 L175 640 Z" stroke-width="112"/><path d="M402 26 H440 V42 H452 V26 H548 V42 H560 V26 H598 V112 L582 162 H524 L520 318 H480 L476 162 H418 L402 112 Z" stroke-width="58"/></g>
+<g fill="#26272a" stroke="#26272a" stroke-linejoin="round"><path d="M175 192 H350 V128 H650 V192 H825 V640 L500 836 L175 640 Z" stroke-width="98"/><path d="M402 26 H440 V42 H452 V26 H548 V42 H560 V26 H598 V112 L582 162 H524 L520 318 H480 L476 162 H418 L402 112 Z" stroke-width="44"/></g>
+<path d="M175 192 H350 V128 H650 V192 H825 V640 L500 836 L175 640 Z" fill="url(#panel)"/>
+<g fill="none" stroke="url(#gold)" stroke-width="42" stroke-linejoin="miter"><path d="M175 420 V192 H350 V128 H425 M575 128 H650 V192 H825 V420"/><path d="M175 640 L500 836 L825 640"/></g>
+<path d="M402 26 H440 V42 H452 V26 H548 V42 H560 V26 H598 V112 L582 162 H524 L520 318 H480 L476 162 H418 L402 112 Z" fill="url(#gold)"/><path d="M402 66 H598 M402 84 H598" stroke="#b9770f" stroke-width="4" opacity=".45"/><circle cx="500" cy="118" r="18" fill="#26272a"/>
+<path d="M500.0,734.0 L508.9,757.8 L534.2,758.9 L514.4,774.7 L521.2,799.1 L500.0,785.1 L478.8,799.1 L485.6,774.7 L465.8,758.9 L491.1,757.8 Z" fill="url(#gold)"/>
+</svg>
