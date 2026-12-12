@@ -570,7 +570,7 @@ html[dir=rtl] .wa{right:auto;left:22px}
         <div class="ov">
           <h3 data-i18n="findus">Find us</h3>
           <p data-i18n="addr">Super Four for Trading and Services, Qatar. Free parking right in front of the shop.</p>
-          <a class="btn btn-fill" href="https://www.google.com/maps/search/?api=1&query=Super+Four+for+Trading+and+Services+Qatar" target="_blank" rel="noopener"><span data-i18n="maps">Open in Google Maps</span>
+          <a class="btn btn-fill" id="mapBtn" href="https://wa.me/97460038642" target="_blank" rel="noopener"><span id="mapLbl">Ask for our location</span>
             <svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
@@ -675,7 +675,7 @@ const T={
   ph_make:"Toyota",ph_model:"Land Cruiser 2018",ph_part:"e.g. front brake pads, alternator, A/C compressor",
   wa_hello:"Hello Super Four, I'm looking for a spare part.",wa_car:"Car",wa_part:"Part",wa_name:"Name",
   vi_h:"Come <em>visit</em>",vi_p:"Drive in during opening hours, or call ahead and we'll have the bay ready.",hours:"Opening hours",callwa:"Call or WhatsApp",
-  findus:"Find us",addr:"Super Four for Trading and Services, Qatar. Free parking right in front of the shop.",maps:"Open in Google Maps",
+  findus:"Find us",addr:"Super Four for Trading and Services, Qatar. Free parking right in front of the shop.",maps:"Open in Google Maps",maps_ask:"Ask for our location",wa_loc:"Hello Super Four, please send me your shop location.",
   satthu:"Saturday – Thursday",fri:"Friday",open:"Open now",closed:"Closed now",closes:"closes",opens:"opens",today:"today",tomorrow:"tomorrow",
   legal:"Super Four for Trading and Services W.L.L.",legal2:"C.R. 250254 · Member of Qatar Chamber",
  },
@@ -698,7 +698,7 @@ const T={
   ph_make:"تويوتا",ph_model:"لاند كروزر 2018",ph_part:"مثال: فحمات فرامل أمامية، دينمو، كمبروسر مكيف",
   wa_hello:"مرحباً سوبر فور، أبحث عن قطعة غيار.",wa_car:"السيارة",wa_part:"القطعة",wa_name:"الاسم",
   vi_h:"تفضّل <em>بزيارتنا</em>",vi_p:"تفضّل خلال ساعات العمل، أو اتصل مسبقاً لنجهّز لك المكان.",hours:"ساعات العمل",callwa:"اتصال أو واتساب",
-  findus:"موقعنا",addr:"سوبر فور للتجارة والخدمات، قطر. مواقف مجانية أمام المحل مباشرة.",maps:"افتح في خرائط جوجل",
+  findus:"موقعنا",addr:"سوبر فور للتجارة والخدمات، قطر. مواقف مجانية أمام المحل مباشرة.",maps:"افتح في خرائط جوجل",maps_ask:"اطلب موقعنا",wa_loc:"مرحباً سوبر فور، أرسلوا لي موقع المحل من فضلكم.",
   satthu:"السبت – الخميس",fri:"الجمعة",open:"مفتوح الآن",closed:"مغلق الآن",closes:"يغلق",opens:"يفتح",today:"اليوم",tomorrow:"غداً",
   legal:"سوبر فور للتجارة والخدمات ذ.م.م",legal2:"س.ت 250254 · عضو غرفة قطر",
  }
@@ -728,6 +728,10 @@ const GROUPS=[
  {id:'eng',en:'Engine, A/C & diagnostics',ar:'المحرك والمكيف والفحص'},
  {id:'tyr',en:'Tyres & wheels',ar:'الإطارات والعجلات'},
 ];
+/* ===== MAP LINK. Paste the shop's Google Maps link between the quotes (Share > Copy link).
+   While it is empty, the button asks for the location on WhatsApp instead. */
+const MAP_URL='';
+
 /* ===== OFFERS — DEMO CONTENT. Change prices here when the client confirms them. =====
    was: normal price, now: offer price (0 = FREE). hot: true highlights the card.
    img: a photo name from the img/ folder. To remove an offer, delete its line. */
@@ -752,6 +756,7 @@ const PRICES=[
  ['svc','Fan belt change','تغيير سير المروحة','100'],['svc','Timing belt change','تغيير سير التايمن','800'],
  ['brk','Front brake pads','تغيير فحمات الفرامل الأمامية','40'],['brk','Brake shoes','تغيير فحمات الهوب','100'],
  ['brk','Front shock absorbers','تغيير المساعدات الأمامية','150'],['brk','Rear shock absorbers','تغيير المساعدات الخلفية','150'],
+ ['brk','Suspension bush change (per piece)','تغيير بوش (للقطعة الواحدة)','60'],
  ['brk','Brake disc skimming','خراطة الديسك','20'],['brk','Brake drum skimming','خراطة الهوب','20–50'],
  ['ele','Battery change','تغيير البطارية','30'],['ele','Electrical check','فحص الكهرباء','200'],['ele','Alternator (dynamo) change','تغيير الدينمو','150'],
  ['ele','Starter motor change','تغيير السلف','200–500'],['ele','Headlights change','تغيير الأنوار الأمامية','200'],['ele','Tail lights change','تغيير الأنوار الخلفية','100'],
@@ -791,7 +796,7 @@ function applyLang(){
   $$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
   $('#langBtn').textContent=L==='ar'?'EN':'ع';
   document.title=L==='ar'?'سوبر فور — صيانة السيارات وقطع الغيار في قطر':'Super Four — Car Repair & Spare Parts in Qatar';
-  buildServices(true); buildOffers(); buildPrices(); buildGallery(); buildHours(); buildTicker(); updateStatus();
+  buildServices(true); buildOffers(); buildMapBtn(); buildPrices(); buildGallery(); buildHours(); buildTicker(); updateStatus();
   requestAnimationFrame(()=>{placeNavPill();placeSvcPill(false);placePricePill(false)});
 }
 $('#langBtn').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('sf-lang',L);applyLang()};
@@ -918,6 +923,11 @@ svcList.addEventListener('keydown',e=>{
 /* ================= prices ================= */
 const ptabs=$('#ptabs'), pgrid=$('#pgrid'), pPill=$('.pill',ptabs);
 let pGroup='all';
+function buildMapBtn(){
+  const b=$('#mapBtn');
+  if(MAP_URL){b.href=MAP_URL;$('#mapLbl').textContent=t('maps')}
+  else{b.href='https://wa.me/97460038642?text='+encodeURIComponent(t('wa_loc'));$('#mapLbl').textContent=t('maps_ask')}
+}
 function buildOffers(){
   const tick='<svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#ogrid').innerHTML=OFFERS.map(o=>{
