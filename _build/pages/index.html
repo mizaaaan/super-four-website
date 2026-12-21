@@ -1,0 +1,95 @@
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="slides" id="slides">
+    <div class="slide show"><img src="img/front-night.webp?v=2" alt="Super Four storefront at night with its lit sign"></div>
+    <div class="slide"><img src="img/lift-car.webp" alt="Car raised on a lift in the Super Four workshop" loading="lazy"></div>
+    <div class="slide"><img src="img/parts-boxes.webp" alt="Shelves of boxed genuine spare parts" loading="lazy"></div>
+    <div class="slide"><img src="img/injector.webp" alt="Fuel injector cleaning and testing machine" loading="lazy"></div>
+  </div>
+  <div class="wrap hero-in">
+    <div class="eyebrow rv" data-i18n="hero_eyebrow">{{t:hero_eyebrow}}</div>
+    <h1 class="rv" data-i18n-html="hero_title">{{t:hero_title}}</h1>
+    <p class="lead rv" data-i18n="hero_lead">{{t:hero_lead}}</p>
+    <div class="cta rv">
+      <a class="btn btn-fill" href="https://wa.me/97460038642" target="_blank" rel="noopener">{{WA_ICON}}<span data-i18n="cta_wa">WhatsApp us</span></a>
+      <a class="btn btn-ghost" href="prices"><span data-i18n="cta_prices">See prices</span>{{ARR}}</a>
+    </div>
+    <div class="status rv"><i></i><span></span></div>
+  </div>
+  <div id="ticker" aria-label="Photo selector"><div id="track"></div></div>
+</section>
+
+{{FACTS}}
+
+<!-- ================= SERVICES (preview) ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh">
+      <div class="rv"><div class="num">01</div><h2 data-i18n-html="svc_h">{{t:svc_h}}</h2></div>
+      <div class="side rv"><p data-i18n="svc_p">{{t:svc_p}}</p><a class="lnk" href="services"><span data-i18n="more_svc">All services</span>{{ARR}}</a></div>
+    </div>
+    <div class="tiles" id="svcTiles"></div>
+  </div>
+</section>
+
+<!-- ================= OFFER OF THE MONTH ================= -->
+<section class="sec tight" id="offers">
+  <div class="wrap">
+    <div class="sh">
+      <div class="rv"><div class="num">02</div><h2 data-i18n-html="home_offer">{{t:home_offer}}</h2></div>
+      <div class="side rv"><p data-i18n="of_p">{{t:of_p}}</p><a class="lnk" href="offers"><span data-i18n="more_offers">See all offers</span>{{ARR}}</a></div>
+    </div>
+    <div id="homeOffer" class="rv"></div>
+  </div>
+</section>
+
+<!-- ================= PRICES (preview) ================= -->
+<section class="sec light">
+  <div class="wrap">
+    <div class="sh">
+      <div class="rv"><div class="num">03</div><h2 data-i18n-html="home_pr_h">{{t:home_pr_h}}</h2></div>
+      <div class="side rv"><p data-i18n="home_pr_p">{{t:home_pr_p}}</p><a class="lnk" href="prices"><span data-i18n="more_prices">Full price list</span>{{ARR}}</a></div>
+    </div>
+    <div class="pgrid six rv" id="homePrices"></div>
+  </div>
+</section>
+
+<!-- ================= WORKSHOP (preview) ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh">
+      <div class="rv"><div class="num">04</div><h2 data-i18n-html="ws_h">{{t:ws_h}}</h2></div>
+      <div class="side rv"><p data-i18n="ws_p">{{t:ws_p}}</p><a class="lnk" href="workshop"><span data-i18n="more_ws">See the workshop</span>{{ARR}}</a></div>
+    </div>
+    <div class="gstrip" id="homeGal"></div>
+  </div>
+</section>
+
+<!-- ================= SPARE PARTS (preview) ================= -->
+<section class="sec" style="background:#0b0908">
+  <div class="wrap parts">
+    <div class="pphotos">
+      <div class="tall rimg"><img src="img/oil-shelf-s.webp" alt="Engine oil on the shop shelves" loading="lazy"></div>
+      <div class="sq rimg"><img src="img/filters-s.webp" alt="Oil filters, coolant and brake fluid" loading="lazy"></div>
+      <div class="sq rimg"><img src="img/electrical-parts-s.webp" alt="Electrical parts and sensors" loading="lazy"></div>
+    </div>
+    <div>
+      <div class="num rv">05</div>
+      <h2 class="rv" data-i18n-html="pa_h">{{t:pa_h}}</h2>
+      <p class="rv" style="color:var(--muted);font-weight:300;margin-top:16px;max-width:32em" data-i18n="pa_p">{{t:pa_p}}</p>
+      <div class="brands rv"><span>Toyota</span><span>Lexus</span><span>Nissan</span><span>Mitsubishi</span><span>Hyundai</span><span>Honda</span><span data-i18n="more">+ more</span></div>
+      <a class="btn btn-fill rv" href="parts"><span data-i18n="more_parts">Ask for a part</span>{{ARR}}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT (preview) ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh">
+      <div class="rv"><div class="num">06</div><h2 data-i18n-html="vi_h">{{t:vi_h}}</h2></div>
+      <div class="side rv"><p data-i18n="vi_p">{{t:vi_p}}</p><a class="lnk" href="visit"><span data-i18n="more_visit">Hours &amp; location</span>{{ARR}}</a></div>
+    </div>
+    {{VISIT}}
+  </div>
+</section>

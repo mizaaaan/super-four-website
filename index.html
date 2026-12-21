@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Super Four">
 <meta property="og:url" content="https://super-four-website.pages.dev/">
 <meta property="og:title" content="Super Four — Car Repair &amp; Spare Parts in Qatar">
-<meta property="og:description" content="Mechanical and electrical repair, A/C, computer diagnostics, tyres and spare parts. Open 7 days. Call 6003 8642.">
+<meta property="og:description" content="Super Four for Trading and Services: car mechanical and electrical repair, A/C service, computer diagnostics, tyres and spare parts in Qatar. Call 6003 8642 or 7763 0749.">
 <meta property="og:image" content="https://super-four-website.pages.dev/img/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,390 +26,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=d792ed0e">
 <link rel="preload" as="image" href="img/front-night.webp?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"https://super-four-website.pages.dev/","logo":"https://super-four-website.pages.dev/img/icon-512.png","telephone":["+97460038642","+97477630749"],"image":"https://super-four-website.pages.dev/img/og-image.jpg?v=2","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"21:30"}]}
 </script>
-<style>
-:root{
-  --stage:#070606; --bar:#15110f; --card:#1b1614; --card2:#231c19; --line:#2c2421;
-  --text:#fff; --muted:#a59a92; --dim:#6f6560;
-  --amber:#f5a524; --orange:#ef7d1a; --red:#d42a20;
-  --light:#f3efea; --ltext:#2a221f;
-  --ease:cubic-bezier(.6,0,.2,1);
-  --hdr:76px; --pad:clamp(20px,4.2vw,64px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);background:var(--stage)}
-body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--text);background:var(--stage);line-height:1.5;overflow-x:clip}
-html[lang=ar] body{font-family:Cairo,Inter,system-ui,sans-serif}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
-#app{opacity:0;transition:opacity .7s ease}
-#app.ready{opacity:1}
-
-/* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:50;display:flex;align-items:center;gap:28px;padding-inline:var(--pad);transition:background .45s ease,border-color .45s ease;border-bottom:1px solid transparent}
-header.solid{background:rgba(7,6,6,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#1e1816}
-.brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand img{display:block;height:66px;width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
-.bname b{display:block;font-size:19px;font-weight:800;letter-spacing:.1em;line-height:1;color:#f2f3f5;white-space:nowrap}
-.bname b i{font-style:normal;color:var(--amber)}
-.bname small{display:block;font-size:9.5px;letter-spacing:.24em;color:var(--muted);margin-top:6px;font-weight:600;text-transform:uppercase;white-space:nowrap}
-html[lang=ar] .bname small{letter-spacing:0;font-size:12px;text-transform:none}
-nav.tabs{position:relative;display:flex;background:rgba(30,24,22,.72);height:42px;margin-inline:auto}
-nav.tabs a{position:relative;z-index:1;display:flex;align-items:center;padding:0 22px;font-size:12px;font-weight:500;color:#e8e0dc;transition:color .45s;white-space:nowrap}
-html[lang=ar] nav.tabs a{font-size:14px}
-nav.tabs a.on{color:#1b1412}
-nav.tabs .pill{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--light);transition:transform .6s var(--ease),width .6s var(--ease),opacity .3s;opacity:0}
-.hright{display:flex;align-items:center;gap:14px;flex:none}
-.lang{font-family:Cairo,Inter,sans-serif;height:42px;min-width:42px;padding:0 12px;border:1px solid #3a302c;font-size:13px;font-weight:600;color:#e8e0dc;transition:border-color .3s,color .3s}
-.lang:hover{border-color:var(--amber);color:var(--amber)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 26px;font-size:13px;font-weight:600;letter-spacing:.02em;transition:opacity .25s,background .3s,color .3s,border-color .3s;white-space:nowrap}
-.btn svg{width:16px;height:16px;flex:none}
-html[dir=rtl] .btn .arr{transform:scaleX(-1)}
-.btn-line{border:1px solid var(--amber);color:var(--amber)}
-.btn-line:hover{background:var(--amber);color:#140e0a}
-.btn-fill{background:var(--amber);color:#140e0a}
-.btn-fill:hover{background:#ffbb45}
-.btn-ghost{border:1px solid #4a3e39;color:#fff}
-.btn-ghost:hover{border-color:#fff}
-.hcall{height:42px;padding:0 20px}
-.menu-btn{display:none;width:42px;height:42px;border:1px solid #3a302c;align-items:center;justify-content:center}
-.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:18px;height:1.5px;background:#fff;position:relative;transition:transform .4s var(--ease),background .2s}
-.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0}
-.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
-body.menu-open .menu-btn i{background:transparent}
-body.menu-open .menu-btn i::before{transform:translateY(6px) rotate(45deg)}
-body.menu-open .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
-#menu{position:fixed;inset:0;z-index:45;background:#0d0a09;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:var(--hdr) var(--pad) 40px;clip-path:circle(0px at var(--mx,90%) var(--my,38px));transition:clip-path .75s var(--ease);visibility:hidden}
-body.menu-open #menu{clip-path:circle(150vmax at var(--mx,90%) var(--my,38px));visibility:visible}
-#menu a.m{font-size:34px;font-weight:300;padding:6px 0;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #1f1916}
-#menu a.m span{font-size:13px;color:var(--muted)}
-#menu .mfoot{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-
-/* ---------- hero ---------- */
-#hero{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
-.slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;visibility:hidden;background:var(--stage)}
-.slide.show{visibility:visible}
-.slide img{width:100%;height:100%;object-fit:cover;transform-origin:60% 50%}
-.slide.show img{animation:kb 14s linear forwards}
-@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-#hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(90deg,rgba(7,6,6,.97) 0%,rgba(7,6,6,.91) 44%,rgba(7,6,6,.45) 62%,rgba(7,6,6,.12) 80%,rgba(7,6,6,.3) 100%),linear-gradient(0deg,rgba(7,6,6,1) 0%,rgba(7,6,6,0) 30%),linear-gradient(180deg,rgba(7,6,6,.7) 0%,rgba(7,6,6,0) 22%)}
-html[dir=rtl] #hero::after{background:linear-gradient(270deg,rgba(7,6,6,.97) 0%,rgba(7,6,6,.91) 44%,rgba(7,6,6,.45) 62%,rgba(7,6,6,.12) 80%,rgba(7,6,6,.3) 100%),linear-gradient(0deg,rgba(7,6,6,1) 0%,rgba(7,6,6,0) 30%),linear-gradient(180deg,rgba(7,6,6,.7) 0%,rgba(7,6,6,0) 22%)}
-.hero-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:var(--hdr);padding-bottom:150px}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:500;display:flex;align-items:center;gap:14px}
-html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--amber)}
-h1{font-size:clamp(40px,6.4vw,92px);font-weight:300;line-height:1.02;letter-spacing:-.025em;margin:22px 0 24px;max-width:11.5em}
-html[lang=ar] h1{letter-spacing:0;line-height:1.25;font-weight:600}
-h1 em{font-style:normal;color:var(--amber);font-weight:500}
-.lead{font-size:clamp(16px,1.35vw,19px);font-weight:300;color:#d6ccc6;max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-.status{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:13px;color:#d6ccc6}
-.status i{width:9px;height:9px;border-radius:50%;background:#56c271;box-shadow:0 0 0 0 rgba(86,194,113,.6);animation:ping 2s infinite}
-.status.closed i{background:var(--red);animation:none}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(86,194,113,0)}100%{box-shadow:0 0 0 0 rgba(86,194,113,0)}}
-.status b{font-weight:600;color:#fff}
-/* hero ticker (colour-row style) */
-#ticker{position:absolute;left:0;right:0;bottom:26px;height:104px;z-index:4;overflow:hidden}
-#track{position:absolute;top:0;left:0;height:100%;will-change:transform}
-.tk{position:absolute;top:0;width:200px;margin-left:-100px;text-align:center;cursor:pointer;transform-origin:50% 30%}
-.tk .n{font-size:14px;font-weight:300;color:var(--muted)}
-.tk .t{font-size:19px;font-weight:400;color:var(--muted);transition:color .4s;white-space:nowrap}
-.tk.on .t{color:#fff}
-.tk .d{width:20px;height:20px;border-radius:50%;margin:12px auto 0;border:1px solid rgba(255,255,255,.25)}
-.tk:not(:last-child)::after{content:"";position:absolute;top:6px;right:-21px;width:1px;height:54px;background:#2a2424}
-#hero .scroll{position:absolute;z-index:4;right:var(--pad);bottom:58px;font-size:11px;letter-spacing:.2em;color:var(--muted);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
-#hero .scroll::after{content:"";width:1px;height:48px;background:linear-gradient(var(--amber),transparent)}
-html[dir=rtl] #hero .scroll{right:auto;left:var(--pad)}
-
-/* ---------- facts ---------- */
-.facts{border-top:1px solid #1d1715;border-bottom:1px solid #1d1715;background:#0a0807}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.fact{padding:30px 26px;border-inline-start:1px solid #1d1715}
-.fact:first-child{border-inline-start:0;padding-inline-start:0}
-.fact b{display:block;font-size:22px;font-weight:400;letter-spacing:-.01em}
-.fact span{display:block;font-size:13px;color:var(--muted);margin-top:4px;font-weight:300}
-.fact b em{font-style:normal;color:var(--amber)}
-
-/* ---------- sections ---------- */
-section{position:relative}
-.sec{padding:clamp(80px,10vw,150px) 0}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(36px,4.5vw,64px);flex-wrap:wrap}
-.num{font-size:13px;color:var(--muted);font-weight:300;letter-spacing:.06em}
-h2{font-size:clamp(32px,4.2vw,58px);font-weight:300;letter-spacing:-.02em;line-height:1.06;margin-top:12px}
-html[lang=ar] h2{letter-spacing:0;line-height:1.3;font-weight:600}
-h2 em{font-style:normal;color:var(--amber)}
-.sh p{max-width:30em;color:var(--muted);font-weight:300;font-size:15.5px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.rimg>img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.25s var(--ease),transform 1.2s var(--ease),filter .6s}
-.rimg.in>img{clip-path:circle(75% at 50% 50%)}
-
-/* ---------- services (step selector) ---------- */
-.svc{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:clamp(24px,4vw,60px);align-items:stretch}
-.svc-list{position:relative;display:flex;flex-direction:column}
-.svc-list .pill{position:absolute;left:0;right:0;top:0;height:0;background:var(--light);transition:transform .6s var(--ease),height .6s var(--ease);z-index:0}
-.si{position:relative;z-index:1;display:grid;grid-template-columns:38px 1fr auto;align-items:center;text-align:start;padding:20px 22px;border-bottom:1px solid var(--line);transition:color .45s}
-.si .n{font-size:13px;color:var(--muted);font-weight:300;transition:color .45s}
-.si .t{font-size:18px;font-weight:400}
-.si .a{width:16px;height:16px;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .5s var(--ease);color:var(--orange)}
-html[dir=rtl] .si .a{transform:translateX(8px) scaleX(-1)}
-.si.on{color:#1b1412}
-.si.on .n{color:var(--orange)}
-.si.on .a{opacity:1;transform:none}
-html[dir=rtl] .si.on .a{transform:scaleX(-1)}
-.si:not(.on):hover .t{color:var(--amber)}
-.svc-stage{position:relative;min-height:560px;background:#0b0909;overflow:hidden}
-.svc-stage .shot{position:absolute;inset:0;visibility:hidden}
-.svc-stage .shot.show{visibility:visible}
-.svc-stage .shot img{width:100%;height:100%;object-fit:cover}
-.svc-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,6,6,.95) 0%,rgba(7,6,6,.55) 34%,rgba(7,6,6,0) 62%);pointer-events:none;z-index:2}
-.svc-copy{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(22px,3vw,40px)}
-.svc-copy h3{font-size:clamp(24px,2.4vw,34px);font-weight:400;letter-spacing:-.01em}
-.svc-copy p{color:#d1c7c1;font-weight:300;max-width:36em;margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chips span{font-size:12px;padding:7px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
-.svc-copy > *{transition:opacity .35s ease,transform .5s var(--ease)}
-.svc-copy.out > *{opacity:0;transform:translateY(10px)}
-
-/* ---------- prices ---------- */
-#prices{background:var(--light);color:var(--ltext)}
-#prices .num{color:#8c827f}
-#prices h2 em{color:var(--orange)}
-#prices .sh p{color:#6e6461}
-.ptabs{position:relative;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:#e4dfdc;margin-bottom:28px;width:max-content;max-width:100%}
-.ptabs::-webkit-scrollbar{display:none}
-.ptabs button{flex:none;white-space:nowrap;position:relative;z-index:1;height:44px;padding:0 20px;font-size:12.5px;font-weight:500;color:#6e6461;transition:color .45s}
-html[lang=ar] .ptabs button{font-size:14px}
-.ptabs button.on{color:#fff}
-.ptabs .pill{position:absolute;top:0;left:0;height:44px;width:0;background:#121010;transition:transform .6s var(--ease),width .6s var(--ease),top .6s var(--ease)}
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.pc{border:1px solid #dcd5d1;background:#f8f5f2;padding:16px 18px 14px;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:opacity .4s ease,transform .55s var(--ease)}
-.pc.hide{display:none}
-.pc.pre{opacity:0;transform:translateY(14px)}
-.pc .g{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:#8c827f;font-weight:500}
-html[lang=ar] .pc .g{letter-spacing:0;font-size:12px}
-.pc .nm{font-size:16.5px;margin-top:4px;line-height:1.3}
-.pc .pr{display:flex;align-items:baseline;gap:6px;font-size:26px;font-weight:300;letter-spacing:-.02em}
-.pc .pr small{font-size:12px;color:#a89e9b;letter-spacing:.04em;font-weight:400}
-.pnote{margin-top:26px;font-size:13px;color:#7d7370;display:flex;gap:10px;align-items:flex-start;max-width:56em}
-.pnote svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--orange)}
-
-/* ---------- offers ---------- */
-#offers{position:relative;overflow:hidden}
-#offers::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;max-width:820px;max-height:820px;background:radial-gradient(circle,rgba(245,165,36,.10),transparent 62%);pointer-events:none}
-.ogrid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.oc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--ease),border-color .4s}
-.oc:hover{transform:translateY(-4px);border-color:#4a3e39}
-.oc.hot{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 24px 60px -30px rgba(245,165,36,.45)}
-.oc-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#110d0c}
-.oc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.oc:hover .oc-img img{transform:scale(1.05)}
-.oc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(27,22,20,.85),transparent 55%)}
-.oc-tag{position:absolute;z-index:1;top:14px;inset-inline-start:14px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;background:rgba(10,8,7,.72);backdrop-filter:blur(6px);color:#f2f3f5;border:1px solid rgba(255,255,255,.14)}
-.oc.hot .oc-tag{background:var(--amber);color:#140e0a;border-color:var(--amber)}
-html[lang=ar] .oc-tag{letter-spacing:0;font-size:12px}
-.oc-save{position:absolute;z-index:1;bottom:12px;inset-inline-end:14px;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:15px;line-height:1;text-align:center;transform:rotate(-8deg);box-shadow:0 10px 24px -8px rgba(212,42,32,.7)}
-.oc-save small{display:block;font-size:9px;font-weight:600;letter-spacing:.08em;margin-top:2px}
-.oc-body{display:flex;flex-direction:column;flex:1;padding:20px 20px 22px}
-.oc h3{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.oc ul{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:8px;font-size:13.5px;color:#cfc5bf;font-weight:300}
-.oc li{display:flex;gap:9px;align-items:flex-start}
-.oc li svg{flex:none;width:14px;height:14px;margin-top:4px;color:var(--amber)}
-.oc-price{margin-top:auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
-.oc-price b{font-size:38px;font-weight:300;letter-spacing:-.03em;color:var(--amber);line-height:1}
-.oc-price b small{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--muted);margin-inline-start:5px}
-.oc-was{font-size:15px;color:#8c827f}
-.oc-was s{text-decoration-color:var(--red);text-decoration-thickness:2px;text-decoration-skip-ink:none}
-html[lang=ar] .oc-was s{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 55%/100% 2px no-repeat}
-.oc .btn{margin-top:16px;width:100%;height:46px}
-.onote{position:relative;margin-top:26px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;max-width:60em}
-.onote svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--amber)}
-
-/* ---------- workshop gallery ---------- */
-.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,13vw,190px);gap:12px}
-.gi{position:relative;overflow:hidden;background:#110d0c;cursor:zoom-in}
-.gi img{width:100%;height:100%;object-fit:cover;transition:clip-path 1.25s var(--ease),transform 1.2s var(--ease),filter .6s}
-.gi:hover img{transform:scale(1.05)}
-.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;font-size:12.5px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
-.gi:hover figcaption,.gi:focus-visible figcaption{opacity:1;transform:none}
-.g1{grid-column:span 7;grid-row:span 3}.g2{grid-column:span 5;grid-row:span 2}.g3{grid-column:span 5;grid-row:span 1}
-.g4{grid-column:span 4;grid-row:span 2}.g5{grid-column:span 4;grid-row:span 2}.g6{grid-column:span 4;grid-row:span 2}
-.g7{grid-column:span 3;grid-row:span 2}.g8{grid-column:span 3;grid-row:span 2}.g9{grid-column:span 3;grid-row:span 2}.g10{grid-column:span 3;grid-row:span 2}
-.g11,.g13,.g14,.g15,.g16,.g17{grid-column:span 3;grid-row:span 2}.g12{grid-column:span 6;grid-row:span 2}
-.g18,.g19,.g20{grid-column:span 4;grid-row:span 2}
-/* lightbox */
-#lb{position:fixed;inset:0;z-index:80;background:#050404;display:none}
-#lb.open{display:block}
-#lb .lbimg{position:absolute;inset:64px 72px 86px;display:flex;align-items:center;justify-content:center}
-#lb .lbimg img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .35s ease}
-#lb .cap{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:14px;color:#d6ccc6}
-#lb .cap span{color:var(--muted);margin-inline-end:10px}
-#lb .x,#lb .pv,#lb .nx{position:absolute;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #3a302c;transition:border-color .3s,color .3s}
-#lb .x:hover,#lb .pv:hover,#lb .nx:hover{border-color:var(--amber);color:var(--amber)}
-#lb .x{top:16px;right:16px}
-#lb .pv{left:16px;top:50%;margin-top:-24px}
-#lb .nx{right:16px;top:50%;margin-top:-24px}
-#lb svg{width:18px;height:18px}
-
-/* ---------- parts ---------- */
-#parts{background:#0b0908}
-.parts{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
-.pphotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pphotos div{overflow:hidden;background:#140f0e}
-.pphotos img{width:100%;height:100%;object-fit:cover}
-.pphotos .tall{grid-row:span 2}
-.pphotos .sq{aspect-ratio:1/1.02}
-.brands{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 34px}
-.brands span{font-size:12.5px;padding:8px 14px;border:1px solid var(--line);color:#d6ccc6}
-form.ask{background:var(--card);padding:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form.ask .full{grid-column:1/-1}
-form.ask label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:500;margin-bottom:7px}
-html[lang=ar] form.ask label{letter-spacing:0;font-size:12.5px}
-form.ask input,form.ask textarea{width:100%;background:#120e0d;border:1px solid #3a302c;color:#fff;font:inherit;font-size:15px;padding:13px 14px;border-radius:0;transition:border-color .3s}
-form.ask textarea{min-height:86px;resize:vertical}
-form.ask input:focus,form.ask textarea:focus{outline:none;border-color:var(--amber)}
-form.ask .btn{width:100%;height:52px;margin-top:6px}
-form.ask .hint{font-size:12px;color:var(--dim);margin-top:2px}
-
-/* ---------- visit ---------- */
-.visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.vc{background:var(--card);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:18px;min-height:300px}
-.vc h3{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:500}
-html[lang=ar] .vc h3{letter-spacing:0;font-size:14px}
-.hrs{display:flex;flex-direction:column;gap:14px}
-.hr{display:flex;justify-content:space-between;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.hr b{font-weight:400;font-size:16px}
-.hr span{font-size:14.5px;color:#d6ccc6;text-align:end;font-weight:300;line-height:1.6;white-space:nowrap}
-.hr.today b{color:var(--amber)}
-.phones a.ph{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(24px,2.3vw,32px);font-weight:300;letter-spacing:-.01em;transition:color .3s;direction:ltr}
-.phones a.ph:hover{color:var(--amber)}
-.phones a.ph svg{width:20px;height:20px;color:var(--orange)}
-.vc .btn{margin-top:auto}
-.photo-card{padding:0;overflow:hidden;position:relative;min-height:300px}
-.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:93% 30%}
-.photo-card .ov{position:absolute;inset:auto 0 0 0;padding:90px 26px 26px;background:linear-gradient(0deg,rgba(7,6,6,.97) 0%,rgba(7,6,6,.9) 55%,rgba(7,6,6,0) 100%);display:flex;flex-direction:column;gap:14px}
-.photo-card .ov p{font-size:15px;color:#d6ccc6;font-weight:300}
-
-/* ---------- footer ---------- */
-footer{border-top:1px solid #1d1715;padding:40px 0 calc(96px + env(safe-area-inset-bottom))}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
-footer .flogo{height:84px;width:auto}
-footer .legal{margin-inline-end:auto;display:flex;flex-direction:column;gap:4px}
-footer .legal b{color:#fff;font-weight:500}
-footer nav{display:flex;gap:22px}
-footer nav a:hover{color:var(--amber)}
-
-/* floating whatsapp */
-.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:scale(0);transition:transform .6s var(--ease)}
-.wa.show{transform:scale(1)}
-.wa svg{width:30px;height:30px;color:#fff}
-html[dir=rtl] .wa{right:auto;left:22px}
-
-/* ---------- tablet ---------- */
-@media (max-width:1100px){
-  .ogrid{grid-template-columns:repeat(2,1fr)}
-  .pgrid{grid-template-columns:repeat(3,1fr)}
-  :root{--hdr:68px}
-  nav.tabs,.hcall{display:none}
-  .menu-btn{display:inline-flex}
-  .hright{margin-inline-start:auto}
-  .facts .wrap{grid-template-columns:1fr 1fr}
-  .fact:nth-child(3){border-inline-start:0;padding-inline-start:0}
-  .fact:nth-child(n+3){border-top:1px solid #1d1715}
-  .svc{grid-template-columns:1fr}
-  .svc-list{flex-direction:row;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
-  .svc-list::-webkit-scrollbar{display:none}
-  .svc-list .pill{display:none}
-  .si{grid-template-columns:auto;border-bottom:2px solid transparent;padding:14px 18px;white-space:nowrap;gap:2px}
-  .si .a{display:none}
-  .si .t{font-size:15px}
-  .si.on{color:#fff;border-bottom-color:var(--amber)}
-  .svc-stage{min-height:480px}
-  .pgrid{grid-template-columns:1fr 1fr}
-  .gal{grid-template-columns:repeat(6,1fr)}
-  .gal .gi{grid-column:span 3;grid-row:span 2}.gal .g1{grid-column:span 6;grid-row:span 3}.gal .gi:last-child{grid-column:span 6}
-  .parts{grid-template-columns:1fr}
-  .visit{grid-template-columns:1fr 1fr}
-  .photo-card{grid-column:1/-1;min-height:340px}
-}
-/* ---------- mobile ---------- */
-@media (max-width:600px){
-  :root{--hdr:62px}
-  .brand img{height:48px}
-  .bname b{font-size:15px}
-  .bname small{font-size:8px;letter-spacing:.18em}
-  .brand{gap:9px}
-  .hright{gap:8px}
-  .hero-in{padding-bottom:140px;justify-content:flex-end}
-  .cta .btn{flex:1 1 100%}
-  #hero .scroll{display:none}
-  .tk{width:130px;margin-left:-65px}
-  .tk .t{font-size:16px}
-  .tk .n{font-size:12px}
-  .tk .d{width:16px;height:16px}
-  .tk:not(:last-child)::after{right:-1px;height:44px}
-  .fact{padding:22px 14px}
-  .fact b{font-size:18px}
-  .svc-stage{min-height:440px}
-  .pgrid{grid-template-columns:1fr;gap:10px}
-  .ogrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:4px 20px 14px;scrollbar-width:none}
-  .ogrid::-webkit-scrollbar{display:none}
-  .oc{flex:0 0 84%;scroll-snap-align:center}
-  .oc:hover{transform:none}
-  .oc-price b{font-size:34px}
-  .pc{min-height:0;flex-direction:row;align-items:center;padding:12px 14px;gap:12px}
-  .pc .pr{font-size:22px;flex:none}
-  .ptabs{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .ptabs::-webkit-scrollbar{display:none}
-  .ptabs button{flex:none;padding:0 14px;font-size:11.5px;white-space:nowrap}
-  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px}
-  .gal .gi{grid-column:span 1;grid-row:span 1}.gal .g1,.gal .gi:last-child{grid-column:span 2;grid-row:span 2}
-  .gi figcaption{opacity:1;transform:none;font-size:11px;padding:24px 10px 8px}
-  form.ask{grid-template-columns:1fr}
-  .visit{grid-template-columns:1fr}
-  #lb .lbimg{inset:70px 12px 90px}
-  #lb .pv,#lb .nx{top:auto;bottom:18px;margin:0}
-  #lb .cap{bottom:84px;padding:0 70px}
-  #menu a.m{font-size:28px}
-  footer nav{display:none}
-}
-/* phones and portrait tablets: text spans the photo, so calm the photo behind it */
-@media (max-width:600px),(max-width:1100px) and (orientation:portrait){
-  #hero::after,html[dir=rtl] #hero::after{background:linear-gradient(0deg,rgba(7,6,6,.98) 0%,rgba(7,6,6,.9) 45%,rgba(7,6,6,.84) 70%,rgba(7,6,6,.78) 100%)}
-  .slide img{filter:blur(1.5px) brightness(.85)}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition-duration:.01ms!important}
-  .rimg>img{clip-path:none!important}
-}
-</style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}.rimg>img{clip-path:none!important}</style></noscript>
+<noscript><style>#app{opacity:1!important}.rv{opacity:1!important;transform:none!important}.rimg>img,.rimg img{clip-path:none!important}</style></noscript>
 </head>
-<body>
+<body data-page="home">
 <div id="app">
 
 <header id="hdr">
-  <a href="#hero" class="brand" aria-label="Super Four for Trading &amp; Services, home">
+  <a href="./" class="brand" aria-label="Super Four for Trading &amp; Services, home">
     <img src="img/logo.svg" alt="" width="70" height="59">
     <span class="bname"><b>SUPER <i>FOUR</i></b><small data-i18n="tagline">Trading &amp; Services</small></span>
   </a>
-  <nav class="tabs" id="tabs">
+  <nav class="tabs" id="tabs" aria-label="Main">
     <span class="pill"></span>
-    <a href="#services" data-i18n="nav_services">Services</a>
-    <a href="#offers" data-i18n="nav_offers">Offers</a>
-    <a href="#prices" data-i18n="nav_prices">Prices</a>
-    <a href="#workshop" data-i18n="nav_workshop">Workshop</a>
-    <a href="#parts" data-i18n="nav_parts">Spare parts</a>
-    <a href="#visit" data-i18n="nav_visit">Visit</a>
+    <a href="./" data-page="home" data-i18n="nav_home" aria-current="page">Home</a>
+    <a href="services" data-page="services" data-i18n="nav_services">Services</a>
+    <a href="offers" data-page="offers" data-i18n="nav_offers">Offers</a>
+    <a href="prices" data-page="prices" data-i18n="nav_prices">Prices</a>
+    <a href="workshop" data-page="workshop" data-i18n="nav_workshop">Workshop</a>
+    <a href="parts" data-page="parts" data-i18n="nav_parts">Spare parts</a>
+    <a href="visit" data-page="visit" data-i18n="nav_visit">Visit</a>
   </nav>
   <div class="hright">
     <button class="lang" id="langBtn" aria-label="Switch language">ع</button>
@@ -420,17 +61,19 @@ html[dir=rtl] .wa{right:auto;left:22px}
 </header>
 
 <div id="menu" aria-hidden="true">
-  <a class="m" href="#services"><span>01</span><b data-i18n="nav_services">Services</b></a>
-  <a class="m" href="#offers"><span>02</span><b data-i18n="nav_offers">Offers</b></a>
-  <a class="m" href="#prices"><span>03</span><b data-i18n="nav_prices">Prices</b></a>
-  <a class="m" href="#workshop"><span>04</span><b data-i18n="nav_workshop">Workshop</b></a>
-  <a class="m" href="#parts"><span>05</span><b data-i18n="nav_parts">Spare parts</b></a>
-  <a class="m" href="#visit"><span>06</span><b data-i18n="nav_visit">Visit</b></a>
+  <a class="m" href="./" aria-current="page"><span>01</span><b data-i18n="nav_home">Home</b></a>
+  <a class="m" href="services"><span>02</span><b data-i18n="nav_services">Services</b></a>
+  <a class="m" href="offers"><span>03</span><b data-i18n="nav_offers">Offers</b></a>
+  <a class="m" href="prices"><span>04</span><b data-i18n="nav_prices">Prices</b></a>
+  <a class="m" href="workshop"><span>05</span><b data-i18n="nav_workshop">Workshop</b></a>
+  <a class="m" href="parts"><span>06</span><b data-i18n="nav_parts">Spare parts</b></a>
+  <a class="m" href="visit"><span>07</span><b data-i18n="nav_visit">Visit</b></a>
   <div class="mfoot">
     <a class="btn btn-fill" href="tel:+97460038642" dir="ltr">6003 8642</a>
     <a class="btn btn-ghost" href="tel:+97477630749" dir="ltr">7763 0749</a>
   </div>
 </div>
+
 
 <!-- ================= HERO ================= -->
 <section id="hero">
@@ -445,18 +88,14 @@ html[dir=rtl] .wa{right:auto;left:22px}
     <h1 class="rv" data-i18n-html="hero_title">Your car, fixed right. <em>Parts in stock.</em></h1>
     <p class="lead rv" data-i18n="hero_lead">Super Four is a fully equipped workshop and spare-parts shop under one roof: mechanical and electrical repair, A/C, computer diagnostics and tyres, at fair prices posted on the wall.</p>
     <div class="cta rv">
-      <a class="btn btn-fill" href="https://wa.me/97460038642" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
-        <span data-i18n="cta_wa">WhatsApp us</span></a>
-      <a class="btn btn-ghost" href="#prices"><span data-i18n="cta_prices">See prices</span>
-        <svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a class="btn btn-fill" href="https://wa.me/97460038642" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg><span data-i18n="cta_wa">WhatsApp us</span></a>
+      <a class="btn btn-ghost" href="prices"><span data-i18n="cta_prices">See prices</span><svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
-    <div class="status rv" id="status"><i></i><span></span></div>
+    <div class="status rv"><i></i><span></span></div>
   </div>
   <div id="ticker" aria-label="Photo selector"><div id="track"></div></div>
 </section>
 
-<!-- ================= FACTS ================= -->
 <div class="facts">
   <div class="wrap">
     <div class="fact rv"><b data-i18n-html="f1b"><em>7</em> days a week</b><span data-i18n="f1s">Morning &amp; evening shifts, Friday afternoons</span></div>
@@ -466,62 +105,52 @@ html[dir=rtl] .wa{right:auto;left:22px}
   </div>
 </div>
 
-<!-- ================= SERVICES ================= -->
-<section id="services" class="sec">
+<!-- ================= SERVICES (preview) ================= -->
+<section class="sec">
   <div class="wrap">
     <div class="sh">
       <div class="rv"><div class="num">01</div><h2 data-i18n-html="svc_h">What we <em>fix</em></h2></div>
-      <p class="rv" data-i18n="svc_p">From a quick oil change to a timing belt or a full electrical fault-find, it's done in our own bays with proper lifts and tools.</p>
+      <div class="side rv"><p data-i18n="svc_p">From a quick oil change to a timing belt or a full electrical fault-find, it's done in our own bays with proper lifts and tools.</p><a class="lnk" href="services"><span data-i18n="more_svc">All services</span><svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
-    <div class="svc">
-      <div class="svc-list" id="svcList"><span class="pill"></span></div>
-      <div class="svc-stage" id="svcStage">
-        <div class="svc-copy" id="svcCopy"><h3></h3><p></p><div class="chips"></div></div>
-      </div>
-    </div>
+    <div class="tiles" id="svcTiles"></div>
   </div>
 </section>
 
-<!-- ================= OFFERS ================= -->
-<section id="offers" class="sec">
+<!-- ================= OFFER OF THE MONTH ================= -->
+<section class="sec tight" id="offers">
   <div class="wrap">
     <div class="sh">
-      <div class="rv"><div class="num">02</div><h2 data-i18n-html="of_h">Current <em>offers</em></h2></div>
-      <p class="rv" data-i18n="of_p">Package deals on the services our customers ask for most. Book on WhatsApp and mention the offer.</p>
+      <div class="rv"><div class="num">02</div><h2 data-i18n-html="home_offer">Offer of the <em>month</em></h2></div>
+      <div class="side rv"><p data-i18n="of_p">Package deals on the services our customers ask for most. Book on WhatsApp and mention the offer.</p><a class="lnk" href="offers"><span data-i18n="more_offers">See all offers</span><svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
-    <div class="ogrid" id="ogrid"></div>
-    <div class="onote"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4.5M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span data-i18n="of_note">Offers are for a limited time and prices are in Qatari riyals. The final price can vary with the car model; we confirm it before we start.</span></div>
+    <div id="homeOffer" class="rv"></div>
   </div>
 </section>
 
-<!-- ================= PRICES ================= -->
-<section id="prices" class="sec">
+<!-- ================= PRICES (preview) ================= -->
+<section class="sec light">
   <div class="wrap">
     <div class="sh">
-      <div class="rv"><div class="num">03</div><h2 data-i18n-html="pr_h">Posted <em>prices</em></h2></div>
-      <p class="rv" data-i18n="pr_p">Labour prices in Qatari riyals, as posted in our workshop. No surprises: we tell you the price before we start.</p>
+      <div class="rv"><div class="num">03</div><h2 data-i18n-html="home_pr_h">Fair prices, <em>posted</em></h2></div>
+      <div class="side rv"><p data-i18n="home_pr_p">Every labour price is on the wall and on this site. A few of the most asked:</p><a class="lnk" href="prices"><span data-i18n="more_prices">Full price list</span><svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
-    <div class="ptabs rv" id="ptabs"><span class="pill"></span></div>
-    <div class="pgrid" id="pgrid"></div>
-    <div class="pnote"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4.5M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span data-i18n="pr_note">Prices are for labour only. Parts are charged separately, and the final price can vary with the car model. Call or WhatsApp us for an exact quote.</span></div>
+    <div class="pgrid six rv" id="homePrices"></div>
   </div>
 </section>
 
-<!-- ================= WORKSHOP ================= -->
-<section id="workshop" class="sec">
+<!-- ================= WORKSHOP (preview) ================= -->
+<section class="sec">
   <div class="wrap">
     <div class="sh">
       <div class="rv"><div class="num">04</div><h2 data-i18n-html="ws_h">Inside the <em>workshop</em></h2></div>
-      <p class="rv" data-i18n="ws_p">Two-post lifts, Launch tools, an injector cleaning bench, A/C recovery and a full parts wall, plus a cool waiting room while you wait.</p>
+      <div class="side rv"><p data-i18n="ws_p">Two-post lifts, Launch tools, an injector cleaning bench, A/C recovery and a full parts wall, plus a cool waiting room while you wait.</p><a class="lnk" href="workshop"><span data-i18n="more_ws">See the workshop</span><svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
-    <div class="gal" id="gal"></div>
+    <div class="gstrip" id="homeGal"></div>
   </div>
 </section>
 
-<!-- ================= PARTS ================= -->
-<section id="parts" class="sec">
+<!-- ================= SPARE PARTS (preview) ================= -->
+<section class="sec" style="background:#0b0908">
   <div class="wrap parts">
     <div class="pphotos">
       <div class="tall rimg"><img src="img/oil-shelf-s.webp" alt="Engine oil on the shop shelves" loading="lazy"></div>
@@ -533,31 +162,23 @@ html[dir=rtl] .wa{right:auto;left:22px}
       <h2 class="rv" data-i18n-html="pa_h">Need a part? <em>Ask us.</em></h2>
       <p class="rv" style="color:var(--muted);font-weight:300;margin-top:16px;max-width:32em" data-i18n="pa_p">New and used spare parts, engine oils, filters, batteries and accessories, wholesale and retail. Tell us your car and the part, and we'll reply on WhatsApp with availability and price.</p>
       <div class="brands rv"><span>Toyota</span><span>Lexus</span><span>Nissan</span><span>Mitsubishi</span><span>Hyundai</span><span>Honda</span><span data-i18n="more">+ more</span></div>
-      <form class="ask rv" id="ask">
-        <div><label for="fMake" data-i18n="f_make">Car make</label><input id="fMake" autocomplete="off" data-i18n-ph="ph_make" placeholder="Toyota"></div>
-        <div><label for="fModel" data-i18n="f_model">Model &amp; year</label><input id="fModel" autocomplete="off" data-i18n-ph="ph_model" placeholder="Land Cruiser 2018"></div>
-        <div class="full"><label for="fPart" data-i18n="f_part">Part needed</label><textarea id="fPart" required data-i18n-ph="ph_part" placeholder="e.g. front brake pads, alternator, A/C compressor"></textarea></div>
-        <div class="full"><label for="fName" data-i18n="f_name">Your name</label><input id="fName" autocomplete="name"></div>
-        <div class="full"><button class="btn btn-fill" type="submit"><span data-i18n="f_send">Send on WhatsApp</span>
-          <svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
-          <div class="hint" data-i18n="f_hint">Opens WhatsApp with your message ready. Nothing is stored on this site.</div></div>
-      </form>
+      <a class="btn btn-fill rv" href="parts"><span data-i18n="more_parts">Ask for a part</span><svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ================= VISIT ================= -->
-<section id="visit" class="sec">
+<!-- ================= VISIT (preview) ================= -->
+<section class="sec">
   <div class="wrap">
     <div class="sh">
       <div class="rv"><div class="num">06</div><h2 data-i18n-html="vi_h">Come <em>visit</em></h2></div>
-      <p class="rv" data-i18n="vi_p">Drive in during opening hours, or call ahead and we'll have the bay ready.</p>
+      <div class="side rv"><p data-i18n="vi_p">Drive in during opening hours, or call ahead and we'll have the bay ready.</p><a class="lnk" href="visit"><span data-i18n="more_visit">Hours &amp; location</span><svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
     <div class="visit">
       <div class="vc rv">
         <h3 data-i18n="hours">Opening hours</h3>
-        <div class="hrs" id="hrs"></div>
-        <div class="status" id="status2" style="margin-top:auto"><i></i><span></span></div>
+        <div class="hrs"></div>
+        <div class="status" style="margin-top:auto"><i></i><span></span></div>
       </div>
       <div class="vc rv phones">
         <h3 data-i18n="callwa">Call or WhatsApp</h3>
@@ -573,7 +194,7 @@ html[dir=rtl] .wa{right:auto;left:22px}
         <div class="ov">
           <h3 data-i18n="findus">Find us</h3>
           <p data-i18n="addr">Super Four for Trading and Services, Qatar. Free parking right in front of the shop.</p>
-          <a class="btn btn-fill" id="mapBtn" href="https://wa.me/97460038642" target="_blank" rel="noopener"><span id="mapLbl">Ask for our location</span>
+          <a class="btn btn-fill mapbtn" href="https://wa.me/97460038642" target="_blank" rel="noopener"><span class="maplbl">Ask for our location</span>
             <svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
@@ -581,12 +202,38 @@ html[dir=rtl] .wa{right:auto;left:22px}
   </div>
 </section>
 
+
 <footer>
   <div class="wrap">
-    <img class="flogo" src="img/logo.svg" alt="" width="110" height="93">
-    <div class="legal"><b data-i18n="legal">Super Four for Trading and Services W.L.L.</b><span data-i18n="legal2">C.R. 250254 · Member of Qatar Chamber</span></div>
-    <nav><a href="#services" data-i18n="nav_services">Services</a><a href="#offers" data-i18n="nav_offers">Offers</a><a href="#prices" data-i18n="nav_prices">Prices</a><a href="#workshop" data-i18n="nav_workshop">Workshop</a><a href="#parts" data-i18n="nav_parts">Spare parts</a><a href="#visit" data-i18n="nav_visit">Visit</a></nav>
-    <span>© <span id="yr"></span> Super Four</span>
+    <div class="fgrid">
+      <div class="fbrand">
+        <img class="flogo" src="img/logo.svg" alt="Super Four logo" width="110" height="93" loading="lazy">
+        <div class="legal"><b data-i18n="legal">Super Four for Trading and Services W.L.L.</b><span data-i18n="legal2">C.R. 250254 · Member of Qatar Chamber</span></div>
+      </div>
+      <div class="fcol">
+        <h4 data-i18n="pages">Pages</h4>
+        <a href="./" data-i18n="nav_home" aria-current="page">Home</a>
+        <a href="services" data-i18n="nav_services">Services</a>
+        <a href="offers" data-i18n="nav_offers">Offers</a>
+        <a href="prices" data-i18n="nav_prices">Prices</a>
+        <a href="workshop" data-i18n="nav_workshop">Workshop</a>
+        <a href="parts" data-i18n="nav_parts">Spare parts</a>
+        <a href="visit" data-i18n="nav_visit">Visit</a>
+      </div>
+      <div class="fcol">
+        <h4 data-i18n="contact">Contact</h4>
+        <a class="ph" href="tel:+97460038642">6003 8642</a>
+        <a class="ph" href="tel:+97477630749">7763 0749</a>
+        <a href="https://wa.me/97460038642" target="_blank" rel="noopener" data-i18n="cta_wa">WhatsApp us</a>
+        <a class="mapbtn" href="https://wa.me/97460038642" target="_blank" rel="noopener"><span class="maplbl">Ask for our location</span></a>
+      </div>
+      <div class="fcol">
+        <h4 data-i18n="hours">Opening hours</h4>
+        <div class="hrs"></div>
+        <div class="status"><i></i><span></span></div>
+      </div>
+    </div>
+    <div class="fbot"><span>© <span id="yr"></span> Super Four</span><span data-i18n="legal2">C.R. 250254 · Member of Qatar Chamber</span></div>
   </div>
 </footer>
 
@@ -594,479 +241,10 @@ html[dir=rtl] .wa{right:auto;left:22px}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
 </a>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <div class="lbimg"><img alt=""></div>
-  <div class="cap"><span></span><b></b></div>
-  <button class="x" aria-label="Close"><svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  <button class="pv" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none"><path d="M14 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  <button class="nx" aria-label="Next"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
-</div>
 
 </div>
-
-<script>
-(()=>{
-/* ================= helpers ================= */
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const E={
-  lin:t=>t,
-  outCubic:t=>1-Math.pow(1-t,3),
-  inOutCubic:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
-  inOutQuart:t=>t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2,
-};
-// rAF tween on performance.now()
-function tween(dur,fn,ease=E.lin,delay=0){
-  return new Promise(res=>{
-    if(RM){fn(1,1);res();return}
-    const t0=performance.now()+delay*1000;
-    (function f(){
-      const t=(performance.now()-t0)/(dur*1000);
-      if(t<0){requestAnimationFrame(f);return}
-      const p=Math.min(1,t); fn(ease(p),p);
-      p<1?requestAnimationFrame(f):res();
-    })();
-  });
-}
-// radius table, interpolated in log space ([[t,r],...] t normalised 0..1)
-function logLerp(tab,t){
-  if(t<=tab[0][0])return tab[0][1];
-  for(let i=1;i<tab.length;i++){
-    const[a,ra]=tab[i-1],[b,rb]=tab[i];
-    if(t<=b){const k=(t-a)/(b-a);return Math.exp(Math.log(ra)+(Math.log(rb)-Math.log(ra))*k)}
-  }
-  return tab[tab.length-1][1];
-}
-const REVEAL=[[0,15],[.47,64],[1,316]];           // measured colour-change curve
-const GROW=[[0,2.6],[.15,5],[.22,9],[.3,14],[.39,21],[.45,28],[.54,40],[.62,57],[.69,80],[.77,130],[.84,190],[.92,260],[1,350]];
-function farCorner(w,h,x,y){return Math.hypot(Math.max(x,w-x),Math.max(y,h-y))}
-// circle reveal of el (absolutely positioned within a box of w×h) from (x,y)
-function circleIn(el,x,y,w,h,dur=.62,tab=REVEAL){
-  const R=farCorner(w,h,x,y)*1.02, max=tab[tab.length-1][1];
-  el.style.clipPath=`circle(0px at ${x}px ${y}px)`;
-  return tween(dur,(e,p)=>{el.style.clipPath=`circle(${logLerp(tab,p)/max*R}px at ${x}px ${y}px)`},E.lin)
-    .then(()=>{el.style.clipPath=''});
-}
-// one-deep request queue (newest waits, never dropped)
-function queue(){
-  let busy=false,next=null;
-  const run=async job=>{busy=true;try{await job()}finally{busy=false;if(next){const n=next;next=null;run(n)}}};
-  return job=>busy?(next=job):run(job);
-}
-
-// keep sliding pills glued to their tab when anything re-flows (fonts, language, resize)
-const ro=new ResizeObserver(()=>{placeNavPill();placeSvcPill(false);placePricePill(false)});
-
-/* ================= i18n ================= */
-const T={
- en:{tagline:"Trading & Services",nav_services:"Services",nav_offers:"Offers",nav_prices:"Prices",nav_workshop:"Workshop",nav_parts:"Spare parts",nav_visit:"Visit",call:"Call us",
-  hero_eyebrow:"Car repair · Spare parts · Auto electrical — Qatar",hero_title:"Your car, fixed right. <em>Parts in stock.</em>",
-  hero_lead:"Super Four is a fully equipped workshop and spare-parts shop under one roof: mechanical and electrical repair, A/C, computer diagnostics and tyres, at fair prices posted on the wall.",
-  cta_wa:"WhatsApp us",cta_prices:"See prices",scroll:"SCROLL",
-  f1b:"<em>7</em> days a week",f1s:"Morning & evening shifts, Friday afternoons",f2b:"<em>Launch</em> diagnostics",f2s:"Computer scan, fuel-injector bench, A/C machine",
-  f3b:"<em>All</em> major makes",f3s:"Toyota, Lexus, Nissan, Mitsubishi, Hyundai, Honda",f4b:"Licensed <em>W.L.L.</em>",f4s:"Commercial Registration No. 250254",
-  svc_h:"What we <em>fix</em>",svc_p:"From a quick oil change to a timing belt or a full electrical fault-find, it's done in our own bays with proper lifts and tools.",
-  pr_h:"Posted <em>prices</em>",pr_p:"Labour prices in Qatari riyals, as posted in our workshop. No surprises: we tell you the price before we start.",
-  pr_note:"Prices are for labour only. Parts are charged separately, and the final price can vary with the car model. Call or WhatsApp us for an exact quote.",
-  all:"All",qar:"QAR",
-  of_h:"Current <em>offers</em>",of_p:"Package deals on the services our customers ask for most. Book on WhatsApp and mention the offer.",
-  of_note:"Offers are for a limited time and prices are in Qatari riyals. The final price can vary with the car model; we confirm it before we start.",
-  of_book:"Book this offer",of_was:"was",of_save:"SAVE",of_free:"FREE",of_wa:"Hello Super Four, I'd like to book this offer:",
-  ws_h:"Inside the <em>workshop</em>",ws_p:"Two-post lifts, Launch tools, an injector cleaning bench, A/C recovery and a full parts wall, plus a cool waiting room while you wait.",
-  pa_h:"Need a part? <em>Ask us.</em>",pa_p:"New and used spare parts, engine oils, filters, batteries and accessories, wholesale and retail. Tell us your car and the part, and we'll reply on WhatsApp with availability and price.",
-  more:"+ more",f_make:"Car make",f_model:"Model & year",f_part:"Part needed",f_name:"Your name",f_send:"Send on WhatsApp",f_hint:"Opens WhatsApp with your message ready. Nothing is stored on this site.",
-  ph_make:"Toyota",ph_model:"Land Cruiser 2018",ph_part:"e.g. front brake pads, alternator, A/C compressor",
-  wa_hello:"Hello Super Four, I'm looking for a spare part.",wa_car:"Car",wa_part:"Part",wa_name:"Name",
-  vi_h:"Come <em>visit</em>",vi_p:"Drive in during opening hours, or call ahead and we'll have the bay ready.",hours:"Opening hours",callwa:"Call or WhatsApp",
-  findus:"Find us",addr:"Super Four for Trading and Services, Qatar. Free parking right in front of the shop.",maps:"Open in Google Maps",maps_ask:"Ask for our location",wa_loc:"Hello Super Four, please send me your shop location.",
-  satthu:"Saturday – Thursday",fri:"Friday",open:"Open now",closed:"Closed now",closes:"closes",opens:"opens",today:"today",tomorrow:"tomorrow",
-  legal:"Super Four for Trading and Services W.L.L.",legal2:"C.R. 250254 · Member of Qatar Chamber",
- },
- ar:{tagline:"للتجارة والخدمات",nav_services:"الخدمات",nav_offers:"العروض",nav_prices:"الأسعار",nav_workshop:"الورشة",nav_parts:"قطع الغيار",nav_visit:"زورونا",call:"اتصل بنا",
-  hero_eyebrow:"صيانة السيارات · قطع الغيار · كهرباء السيارات — قطر",hero_title:"سيارتك بأيدٍ أمينة. <em>والقطع متوفرة.</em>",
-  hero_lead:"سوبر فور ورشة متكاملة ومحل قطع غيار تحت سقف واحد: ميكانيكا وكهرباء السيارات، التكييف، الفحص بالكمبيوتر والإطارات، بأسعار عادلة ومعلنة.",
-  cta_wa:"راسلنا على واتساب",cta_prices:"شاهد الأسعار",scroll:"مرّر",
-  f1b:"<em>7</em> أيام في الأسبوع",f1s:"فترتان صباحية ومسائية، والجمعة مساءً",f2b:"فحص <em>لانش</em>",f2s:"فحص كمبيوتر، جهاز تنظيف البخاخات، جهاز تكييف",
-  f3b:"<em>جميع</em> الماركات",f3s:"تويوتا، لكزس، نيسان، ميتسوبيشي، هيونداي، هوندا",f4b:"شركة <em>مرخّصة</em>",f4s:"سجل تجاري رقم 250254",
-  svc_h:"ماذا <em>نصلّح</em>",svc_p:"من تغيير الزيت السريع إلى سير التايمن أو فحص الكهرباء الكامل، كل ذلك في ورشتنا بروافع ومعدات احترافية.",
-  pr_h:"أسعار <em>معلنة</em>",pr_p:"أسعار العمل بالريال القطري كما هي معلنة في الورشة. لا مفاجآت: نخبرك بالسعر قبل أن نبدأ.",
-  pr_note:"الأسعار للعمل فقط. القطع تُحسب بشكل منفصل، وقد يختلف السعر النهائي حسب نوع السيارة. اتصل أو راسلنا على واتساب لعرض سعر دقيق.",
-  all:"الكل",qar:"ر.ق",
-  of_h:"العروض <em>الحالية</em>",of_p:"باقات مخفّضة على أكثر الخدمات طلباً. احجز عبر واتساب واذكر اسم العرض.",
-  of_note:"العروض لفترة محدودة والأسعار بالريال القطري. قد يختلف السعر النهائي حسب نوع السيارة، ونؤكده لك قبل البدء.",
-  of_book:"احجز هذا العرض",of_was:"بدلاً من",of_save:"وفّر",of_free:"مجاناً",of_wa:"مرحباً سوبر فور، أريد حجز هذا العرض:",
-  ws_h:"داخل <em>الورشة</em>",ws_p:"روافع بعمودين، معدات لانش، جهاز تنظيف البخاخات، جهاز شحن غاز المكيف وجدار كامل لقطع الغيار، مع صالة انتظار مكيّفة.",
-  pa_h:"تحتاج قطعة؟ <em>اسألنا.</em>",pa_p:"قطع غيار جديدة ومستعملة، زيوت محركات، فلاتر، بطاريات وإكسسوارات، جملة وتجزئة. أخبرنا بسيارتك والقطعة المطلوبة وسنرد عليك عبر واتساب بالتوفر والسعر.",
-  more:"+ المزيد",f_make:"الشركة المصنّعة",f_model:"الموديل والسنة",f_part:"القطعة المطلوبة",f_name:"الاسم",f_send:"أرسل عبر واتساب",f_hint:"يفتح واتساب ورسالتك جاهزة. لا يتم حفظ أي بيانات على الموقع.",
-  ph_make:"تويوتا",ph_model:"لاند كروزر 2018",ph_part:"مثال: فحمات فرامل أمامية، دينمو، كمبروسر مكيف",
-  wa_hello:"مرحباً سوبر فور، أبحث عن قطعة غيار.",wa_car:"السيارة",wa_part:"القطعة",wa_name:"الاسم",
-  vi_h:"تفضّل <em>بزيارتنا</em>",vi_p:"تفضّل خلال ساعات العمل، أو اتصل مسبقاً لنجهّز لك المكان.",hours:"ساعات العمل",callwa:"اتصال أو واتساب",
-  findus:"موقعنا",addr:"سوبر فور للتجارة والخدمات، قطر. مواقف مجانية أمام المحل مباشرة.",maps:"افتح في خرائط جوجل",maps_ask:"اطلب موقعنا",wa_loc:"مرحباً سوبر فور، أرسلوا لي موقع المحل من فضلكم.",
-  satthu:"السبت – الخميس",fri:"الجمعة",open:"مفتوح الآن",closed:"مغلق الآن",closes:"يغلق",opens:"يفتح",today:"اليوم",tomorrow:"غداً",
-  legal:"سوبر فور للتجارة والخدمات ذ.م.م",legal2:"س.ت 250254 · عضو غرفة قطر",
- }
-};
-let L=localStorage.getItem('sf-lang')||'en';
-const t=k=>T[L][k]??T.en[k]??k;
-
-/* ================= data ================= */
-const SERVICES=[
- {img:'lift-van',en:['Mechanical repair','Engine work, timing belts, fan belts, water and fuel pumps, brakes and suspension, done on two-post lifts.',['Timing belt','Brakes','Shock absorbers','Pumps']],
-  ar:['الميكانيكا','أعمال المحرك، سير التايمن، سير المروحة، طرمبات الماء والوقود، الفرامل والتعليق على روافع بعمودين.',['سير التايمن','الفرامل','المساعدات','الطرمبات']]},
- {img:'electrical-parts',en:['Auto electrical','Starters, alternators (dynamo), wiring faults, headlights and tail lights, batteries. Electricity is on our sign for a reason.',['Starter motor','Alternator','Lights','Battery']],
-  ar:['كهرباء السيارات','السلف، الدينمو، أعطال الأسلاك، الأنوار الأمامية والخلفية والبطاريات. الكهرباء تخصصنا.',['السلف','الدينمو','الأنوار','البطارية']]},
- {img:'ac-recovery',en:['A/C service','A/C gas refill, cabin filters, compressor and radiator-fan work, so you stay cool through the Qatar summer.',['A/C gas','Compressor','Cabin filter','Radiator fan']],
-  ar:['صيانة المكيف','تعبئة غاز المكيف، فلتر المكيف، الكمبروسر ومروحة الرديتر، لتبقى مرتاحاً في صيف قطر.',['غاز المكيف','الكمبروسر','فلتر المكيف','مروحة الرديتر']]},
- {img:'injector',en:['Computer diagnostics','Launch scan tools read fault codes in minutes, and our injector bench tests and cleans fuel injectors.',['Computer check','Fuel injection','Check-engine light']],
-  ar:['الفحص بالكمبيوتر','أجهزة لانش تقرأ الأعطال خلال دقائق، وجهاز البخاخات يفحص وينظف بخاخات الوقود.',['فحص كمبيوتر','فحص البخاخات','لمبة المحرك']]},
- {img:'bay2',en:['Tyres & alignment','Wheel alignment, balancing, puncture repair, tyre fitting and brake disc or drum skimming.',['Alignment','Balancing','Punctures','Disc skimming']],
-  ar:['الإطارات والزوايا','ضبط الزوايا، وزن العجلات، تصليح البنشر، تركيب الإطارات وخراطة الديسك والهوب.',['ضبط الزوايا','الوزن','البنشر','خراطة الديسك']]},
- {img:'parts-wall',en:['Oil & quick service','Oil and filter changes with quality oils from our own shelves. Most cars are done while you wait.',['Engine oil','Oil filter','Air filter','Coolant']],
-  ar:['الزيت والخدمة السريعة','تغيير الزيت والفلاتر بزيوت عالية الجودة من رفوفنا. معظم السيارات تنتهي وأنت تنتظر.',['زيت المحرك','فلتر الزيت','فلتر الهواء','ماء الرديتر']]},
-];
-const GROUPS=[
- {id:'svc',en:'Service',ar:'الصيانة الدورية'},
- {id:'brk',en:'Brakes & suspension',ar:'الفرامل والتعليق'},
- {id:'ele',en:'Electrical',ar:'الكهرباء'},
- {id:'eng',en:'Engine, A/C & diagnostics',ar:'المحرك والمكيف والفحص'},
- {id:'tyr',en:'Tyres & wheels',ar:'الإطارات والعجلات'},
-];
-/* ===== MAP LINK. Paste the shop's Google Maps link between the quotes (Share > Copy link).
-   While it is empty, the button asks for the location on WhatsApp instead. */
-const MAP_URL='';
-
-/* ===== OFFERS — DEMO CONTENT. Change prices here when the client confirms them. =====
-   was: normal price, now: offer price (0 = FREE). hot: true highlights the card.
-   img: a photo name from the img/ folder. To remove an offer, delete its line. */
-const OFFERS=[
- {img:'oil-wall', hot:true, was:180, now:129,
-  en:{tag:'Most popular', t:'Oil change package', items:['Engine oil (up to 4 litres)','New oil filter','Fitting labour included','Free 20-point check']},
-  ar:{tag:'الأكثر طلباً', t:'باقة تغيير الزيت', items:['زيت محرك (حتى 4 لتر)','فلتر زيت جديد','شامل أجرة التركيب','فحص مجاني لـ 20 نقطة']}},
- {img:'ac-recovery', was:250, now:199,
-  en:{tag:'Summer offer', t:'A/C service', items:['A/C gas refill','New cabin (A/C) filter','Leak and cooling check']},
-  ar:{tag:'عرض الصيف', t:'صيانة المكيف', items:['تعبئة غاز المكيف','فلتر مكيف جديد','فحص التسريب والتبريد']}},
- {img:'lift-car', was:260, now:199,
-  en:{tag:'Safety first', t:'Brake care', items:['Front brake pads fitted','Brake disc skimming','Brake fluid top-up']},
-  ar:{tag:'سلامتك أولاً', t:'عناية بالفرامل', items:['تركيب فحمات أمامية','خراطة الديسكات','تعبئة زيت الفرامل']}},
- {img:'launch-cabinet', was:100, now:0,
-  en:{tag:'With any service', t:'Computer diagnostic', items:['Full Launch computer scan','Fault codes read and explained','Free with any paid service']},
-  ar:{tag:'مع أي خدمة', t:'فحص كمبيوتر', items:['فحص كامل بجهاز لانش','قراءة وشرح الأعطال','مجاناً مع أي خدمة مدفوعة']}},
-];
-
-const PRICES=[
- ['svc','Oil change','تغيير الزيت','30'],['svc','Air filter change','تغيير فلتر الهواء','30'],['svc','A/C (cabin) filter change','تغيير فلتر المكيف','60'],
- ['svc','Gearbox filter change','تغيير فلتر القير','150'],['svc','Spark plugs (6-cyl)','تغيير البواجي (6 سلندر)','80'],['svc','Spark plugs (8-cyl)','تغيير البواجي (8 سلندر)','100'],
- ['svc','Fan belt change','تغيير سير المروحة','100'],['svc','Timing belt change','تغيير سير التايمن','800'],
- ['brk','Front brake pads','تغيير فحمات الفرامل الأمامية','40'],['brk','Brake shoes','تغيير فحمات الهوب','100'],
- ['brk','Front shock absorbers','تغيير المساعدات الأمامية','150'],['brk','Rear shock absorbers','تغيير المساعدات الخلفية','150'],
- ['brk','Suspension bush (each)','تغيير بوش (للقطعة)','60'],
- ['brk','Brake disc skimming','خراطة الديسك','20'],['brk','Brake drum skimming','خراطة الهوب','20–50'],
- ['ele','Battery change','تغيير البطارية','30'],['ele','Electrical check','فحص الكهرباء','200'],['ele','Alternator (dynamo) change','تغيير الدينمو','150'],
- ['ele','Starter motor change','تغيير السلف','200–500'],['ele','Headlights change','تغيير الأنوار الأمامية','200'],['ele','Tail lights change','تغيير الأنوار الخلفية','100'],
- ['eng','Computer diagnostic check','فحص كمبيوتر','150'],['eng','Fuel injection check','فحص البخاخات','200'],['eng','A/C gas refill','تعبئة غاز المكيف','150'],
- ['eng','Radiator fan change','تغيير مروحة الرديتر','100'],['eng','Water pump change','تغيير طرمبة الماء','200'],['eng','Fuel pump change','تغيير طرمبة البنزين','200'],
- ['tyr','Wheel alignment','ضبط زوايا العجلات','150'],['tyr','Wheel balancing','وزن العجلات','20'],['tyr','Wheel balancing (stick-on weights)','وزن العجلات (ثقل لاصق)','30'],
- ['tyr','Puncture repair','تصليح بنشر','20'],['tyr','Puncture repair (patch)','تصليح بنشر (رقعة)','50'],['tyr','Tyre fitting','تركيب الإطار','10'],
-];
-const GALLERY=[
- ['lift-car','g1','Car on the lift, parts wall behind','سيارة على الرافعة وجدار القطع خلفها'],
- ['oil-wall','g2','Engine oils in stock','زيوت المحركات متوفرة'],
- ['launch-cabinet','g3','Launch tool cabinet','خزانة عدد لانش'],
- ['lift-van2','g4','Van service on a two-post lift','صيانة فان على رافعة بعمودين'],
- ['injector','g5','Fuel-injector cleaning bench','جهاز تنظيف البخاخات'],
- ['bay2','g6','Two-post lift bay','بوابة الرافعة ذات العمودين'],
- ['oil-drain','g7','Oil drain unit','جهاز سحب الزيت'],
- ['fluids','g8','Coolant, oils and filters on the shelf','ماء رديتر وزيوت وفلاتر'],
- ['parts-boxes','g9','Genuine parts in their boxes','قطع أصلية في علبها'],
- ['used-parts','g10','Used parts wall','جدار القطع المستعملة'],
- ['pit-bay','g11','Inspection pit and lift bay','حفرة الفحص وبوابة الرافعة'],
- ['compressor','g12','Workshop air compressor','ضاغط الهواء في الورشة'],
- ['belts-shelf','g13','Pumps, pulleys and belts in stock','طرمبات وبكرات وسيور متوفرة'],
- ['floor-jack','g14','Heavy-duty floor jack','رافعة أرضية هيدروليكية'],
- ['gearbox-jack','g15','Gearbox jack for transmission work','رافعة الجير لأعمال ناقل الحركة'],
- ['engine-crane','g16','Engine crane for engine removal','ونش لرفع المكينة'],
- ['wipers','g17','Wiper blades for most cars','مساحات لمعظم السيارات'],
- ['mezz','g18','Workshop and office','الورشة والمكتب'],
- ['reception','g19','Service desk','مكتب الاستقبال'],
- ['lounge2','g20','Air-conditioned waiting room','صالة انتظار مكيّفة'],
-];
-
-/* ================= i18n apply ================= */
-function applyLang(){
-  const h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
-  $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
-  $$('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));
-  $$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
-  $('#langBtn').textContent=L==='ar'?'EN':'ع';
-  document.title=L==='ar'?'سوبر فور — صيانة السيارات وقطع الغيار في قطر':'Super Four — Car Repair & Spare Parts in Qatar';
-  buildServices(true); buildOffers(); buildMapBtn(); buildPrices(); buildGallery(); buildHours(); buildTicker(); updateStatus();
-  requestAnimationFrame(()=>{placeNavPill();placeSvcPill(false);placePricePill(false)});
-}
-$('#langBtn').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('sf-lang',L);applyLang()};
-
-/* ================= header + nav pill (scrollspy) ================= */
-const hdr=$('#hdr'), tabs=$('#tabs'), navPill=$('.pill',tabs), navLinks=$$('a',tabs);
-let activeSec=null;
-function placeNavPill(){
-  const a=navLinks.find(l=>l.getAttribute('href')==='#'+activeSec);
-  navLinks.forEach(l=>l.classList.toggle('on',l===a));
-  if(!a){navPill.style.opacity=0;return}
-  navPill.style.opacity=1;navPill.style.width=a.offsetWidth+'px';navPill.style.transform=`translateX(${a.offsetLeft}px)`;
-}
-function onScroll(){
-  hdr.classList.toggle('solid',scrollY>40);
-  $('#waFab').classList.toggle('show',scrollY>innerHeight*.6);
-  const mid=innerHeight*.38; let cur=null;
-  for(const id of ['services','offers','prices','workshop','parts','visit']){const r=document.getElementById(id).getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)cur=id}
-  if(cur!==activeSec){activeSec=cur;placeNavPill()}
-}
-addEventListener('scroll',onScroll,{passive:true});
-
-/* mobile menu: circle opens from the button */
-const menuBtn=$('#menuBtn'), menu=$('#menu');
-menuBtn.onclick=()=>{
-  const r=menuBtn.getBoundingClientRect();
-  menu.style.setProperty('--mx',r.left+r.width/2+'px');menu.style.setProperty('--my',r.top+r.height/2+'px');
-  const o=document.body.classList.toggle('menu-open');menuBtn.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o);
-};
-$$('a',menu).forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded',false)}));
-
-/* ================= hero: circle-reveal slides + ticker ================= */
-const slides=$$('.slide'), track=$('#track');
-const HERO_CAP={en:['Storefront','Workshop','Parts store','Diagnostics'],ar:['الواجهة','الورشة','مخزن القطع','الفحص']};
-let hIdx=0, tickPos=0, heroTimer=null;
-const heroQ=queue();
-function spacing(){return innerWidth<=600?130:242}
-function buildTicker(){
-  track.innerHTML='';
-  HERO_CAP[L].forEach((c,i)=>{
-    const b=document.createElement('button');b.className='tk';b.type='button';
-    b.innerHTML=`<div class="n">0${i+1}</div><div class="t">${c}</div><div class="d" style="background:${['#f5a524','#d42a20','#ef7d1a','#3a3838'][i]}"></div>`;
-    b.onclick=()=>heroGo(i,true);track.appendChild(b);
-  });
-  layoutTicker();
-}
-function layoutTicker(){
-  const sp=spacing(), rtl=L==='ar';
-  $$('.tk',track).forEach((el,i)=>{
-    const d=Math.min(1,Math.abs(i-tickPos));
-    el.style.left=(rtl?-i:i)*sp+'px';
-    el.style.opacity=1-.62*d; el.style.transform=`scale(${1-.14*d})`;
-    el.classList.toggle('on',Math.round(tickPos)===i);
-  });
-  track.style.transform=`translateX(${innerWidth/2-(rtl?-tickPos:tickPos)*sp}px)`;
-}
-const tickEase=(x=>{ // cubic-bezier(.6,0,.2,1)
-  const cx=3*.6,bx=3*(.2-.6)-cx,ax=1-cx-bx,cy=0,by=3*(1-0)-cy,ay=1-cy-by;
-  const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,dX=t=>(3*ax*t+2*bx)*t+cx;
-  return x=>{let t=x;for(let i=0;i<8;i++){const d=dX(t);if(Math.abs(d)<1e-6)break;t-=(X(t)-x)/d}return Y(Math.max(0,Math.min(1,t)))};
-})();
-function heroGo(i,user){
-  if(user)restartHeroTimer();
-  heroQ(async()=>{
-    if(i===hIdx)return;
-    const from=hIdx,to=i,old=slides[from],nw=slides[to];hIdx=to;
-    const p0=tickPos;
-    tween(.62,e=>{tickPos=p0+(to-p0)*e;layoutTicker()},tickEase);
-    await tween(.1,()=>{});
-    slides.forEach(s=>s.style.zIndex=0);old.style.zIndex=1;nw.style.zIndex=2;
-    nw.classList.add('show');nw.querySelector('img').style.animation='none';void nw.offsetWidth;nw.querySelector('img').style.animation='';
-    const w=innerWidth,h=$('#hero').offsetHeight;
-    const x=w*(L==='ar'?.32:.68), y=h*.46;
-    await circleIn(nw,x,y,w,h,.9);
-    old.classList.remove('show');
-  });
-}
-function restartHeroTimer(){clearInterval(heroTimer);if(!RM)heroTimer=setInterval(()=>{if(!document.hidden)heroGo((hIdx+1)%slides.length)},6500)}
-
-/* ================= services selector ================= */
-const svcList=$('#svcList'), svcStage=$('#svcStage'), svcCopy=$('#svcCopy'), svcPill=$('.pill',svcList);
-let sIdx=0; const svcQ=queue();
-function buildServices(keep){
-  $$('.si',svcList).forEach(e=>e.remove());$$('.shot',svcStage).forEach(e=>e.remove());
-  SERVICES.forEach((s,i)=>{
-    const b=document.createElement('button');b.className='si'+(i===sIdx?' on':'');b.type='button';
-    b.innerHTML=`<span class="n">0${i+1}</span><span class="t">${s[L][0]}</span><svg class="a" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>`;
-    b.onclick=ev=>svcGo(i,ev);svcList.appendChild(b);ro.observe(b);
-    const d=document.createElement('div');d.className='shot'+(i===sIdx?' show':'');
-    d.innerHTML=`<img src="img/${s.img}.webp" alt="${s[L][0]}" loading="lazy">`;svcStage.insertBefore(d,svcCopy);
-  });
-  fillCopy();
-}
-function fillCopy(){const s=SERVICES[sIdx][L];$('h3',svcCopy).textContent=s[0];$('p',svcCopy).textContent=s[1];$('.chips',svcCopy).innerHTML=s[2].map(c=>`<span>${c}</span>`).join('')}
-function placeSvcPill(anim=true){
-  const b=$$('.si',svcList)[sIdx];if(!b)return;
-  if(!anim){svcPill.style.transition='none'}
-  svcPill.style.height=b.offsetHeight+'px';svcPill.style.transform=`translateY(${b.offsetTop}px)`;
-  if(!anim){void svcPill.offsetWidth;svcPill.style.transition=''}
-}
-function svcGo(i,ev){
-  svcQ(async()=>{
-    if(i===sIdx)return;
-    const shots=$$('.shot',svcStage),old=shots[sIdx],nw=shots[i];
-    sIdx=i;$$('.si',svcList).forEach((b,k)=>b.classList.toggle('on',k===i));placeSvcPill();
-    const btn=$$('.si',svcList)[i];if(innerWidth<=1100)btn.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-    svcCopy.classList.add('out');
-    shots.forEach(s=>s.style.zIndex=0);old.style.zIndex=1;nw.style.zIndex=2;nw.classList.add('show');
-    const r=svcStage.getBoundingClientRect(),w=r.width,h=r.height;
-    let x=w/2,y=h/2;
-    if(ev&&ev.clientX&&innerWidth>1100){x=L==='ar'?w:0;y=Math.max(0,Math.min(h,ev.clientY-r.top))}
-    setTimeout(()=>{fillCopy();svcCopy.classList.remove('out')},380);
-    await circleIn(nw,x,y,w,h,.99,GROW);
-    old.classList.remove('show');
-  });
-}
-// arrow keys step within the services list (stop at the ends)
-svcList.addEventListener('keydown',e=>{
-  const fwd=L==='ar'?'ArrowLeft':'ArrowRight',back=L==='ar'?'ArrowRight':'ArrowLeft';
-  let n=null;if(e.key==='ArrowDown'||e.key===fwd)n=Math.min(SERVICES.length-1,sIdx+1);if(e.key==='ArrowUp'||e.key===back)n=Math.max(0,sIdx-1);
-  if(n!==null){e.preventDefault();svcGo(n);$$('.si',svcList)[n].focus()}
-});
-
-/* ================= prices ================= */
-const ptabs=$('#ptabs'), pgrid=$('#pgrid'), pPill=$('.pill',ptabs);
-let pGroup='all';
-function buildMapBtn(){
-  const b=$('#mapBtn');
-  if(MAP_URL){b.href=MAP_URL;$('#mapLbl').textContent=t('maps')}
-  else{b.href='https://wa.me/97460038642?text='+encodeURIComponent(t('wa_loc'));$('#mapLbl').textContent=t('maps_ask')}
-}
-function buildOffers(){
-  const tick='<svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  $('#ogrid').innerHTML=OFFERS.map(o=>{
-    const c=o[L]||o.en, free=!o.now, pct=free?100:Math.round((1-o.now/o.was)*100);
-    const price=free?`<b>${t('of_free')}</b>`:`<b>${o.now}<small>${t('qar')}</small></b>`;
-    const msg=`${t('of_wa')} ${c.t} (${free?t('of_free'):o.now+' '+t('qar')})`;
-    return `<article class="oc rv${o.hot?' hot':''}"><div class="oc-img"><img src="img/${o.img}-s.webp" alt="" loading="lazy"><span class="oc-tag">${c.tag}</span>${o.was?`<span class="oc-save"><span dir="ltr">${free?t('of_free'):'-'+pct+'%'}</span>${free?'':`<small>${t('of_save')}</small>`}</span>`:''}</div>
-<div class="oc-body"><h3>${c.t}</h3><ul>${c.items.map(i=>`<li>${tick}<span>${i}</span></li>`).join('')}</ul>
-<div class="oc-price">${price}${o.was?`<span class="oc-was">${t('of_was')} <s>${o.was} ${t('qar')}</s></span>`:''}</div>
-<a class="btn ${o.hot?'btn-fill':'btn-line'}" href="https://wa.me/97460038642?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><span>${t('of_book')}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a></div></article>`}).join('');
-  if(typeof io!=='undefined')observe($$('.oc',$('#ogrid')));
-}
-function buildPrices(){
-  $$('button',ptabs).forEach(b=>b.remove());
-  [{id:'all',en:t('all'),ar:t('all')},...GROUPS].forEach(g=>{
-    const b=document.createElement('button');b.type='button';b.textContent=g[L];b.dataset.g=g.id;b.className=g.id===pGroup?'on':'';
-    b.onclick=()=>{setGroup(g.id);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};ptabs.appendChild(b);ro.observe(b);
-  });
-  pgrid.innerHTML=PRICES.map(([g,en,ar,p])=>{
-    const gl=GROUPS.find(x=>x.id===g)[L];
-    return `<div class="pc" data-g="${g}"><div><div class="g">${gl}</div><div class="nm">${L==='ar'?ar:en}</div></div><div class="pr"><span dir="ltr">${p}</span><small>${t('qar')}</small></div></div>`;
-  }).join('');
-  filterPrices(false);
-}
-function placePricePill(anim=true){
-  const b=$$('button',ptabs).find(x=>x.dataset.g===pGroup);if(!b)return;
-  if(!anim)pPill.style.transition='none';
-  pPill.style.width=b.offsetWidth+'px';pPill.style.top=b.offsetTop+'px';pPill.style.transform=`translateX(${b.offsetLeft}px)`;
-  if(!anim){void pPill.offsetWidth;pPill.style.transition=''}
-}
-function filterPrices(anim=true){
-  let k=0;
-  $$('.pc',pgrid).forEach(c=>{
-    const on=pGroup==='all'||c.dataset.g===pGroup;c.classList.toggle('hide',!on);
-    if(on&&anim){c.classList.add('pre');const d=k++*35;setTimeout(()=>c.classList.remove('pre'),20+d)}
-  });
-}
-function setGroup(g){pGroup=g;$$('button',ptabs).forEach(b=>b.classList.toggle('on',b.dataset.g===g));placePricePill();filterPrices()}
-
-/* ================= gallery + lightbox ================= */
-const gal=$('#gal'), lb=$('#lb'), lbImg=$('.lbimg img',lb);
-let lbIdx=0;
-function buildGallery(){
-  gal.innerHTML=GALLERY.map(([img,cls,en,ar],i)=>`<figure class="gi ${cls} rimg" tabindex="0" data-i="${i}"><img src="img/${img}-s.webp" alt="${L==='ar'?ar:en}" loading="lazy"><figcaption>${L==='ar'?ar:en}</figcaption></figure>`).join('');
-  $$('.gi',gal).forEach(f=>{f.onclick=()=>openLb(+f.dataset.i,f);f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(+f.dataset.i,f)}}});
-  observe($$('.rimg',gal));
-}
-function setLb(i){
-  lbIdx=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[lbIdx];
-  lbImg.style.opacity=0;
-  const im=new Image();im.onload=()=>{lbImg.src=im.src;lbImg.alt=L==='ar'?g[3]:g[2];lbImg.style.opacity=1};im.src=`img/${g[0]}.webp`;
-  $('.cap span',lb).textContent=String(lbIdx+1).padStart(2,'0')+' / '+GALLERY.length;$('.cap b',lb).textContent=L==='ar'?g[3]:g[2];
-}
-let lbFrom=null;
-async function openLb(i,fig){
-  lbFrom=fig;setLb(i);lb.classList.add('open');document.body.style.overflow='hidden';
-  const r=fig.getBoundingClientRect();
-  await circleIn(lb,r.left+r.width/2,r.top+r.height/2,innerWidth,innerHeight,.7,GROW);
-  $('.x',lb).focus();
-}
-async function closeLb(){
-  const r=lbFrom?lbFrom.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
-  const x=r.left+r.width/2,y=r.top+r.height/2,R=farCorner(innerWidth,innerHeight,x,y);
-  await tween(.45,e=>{lb.style.clipPath=`circle(${(1-e)*R}px at ${x}px ${y}px)`},E.inOutCubic);
-  lb.classList.remove('open');lb.style.clipPath='';document.body.style.overflow='';lbFrom&&lbFrom.focus();
-}
-$('.x',lb).onclick=closeLb;$('.pv',lb).onclick=()=>setLb(lbIdx-(L==='ar'?-1:1));$('.nx',lb).onclick=()=>setLb(lbIdx+(L==='ar'?-1:1));
-addEventListener('keydown',e=>{
-  if(!lb.classList.contains('open')){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))menuBtn.click();return}
-  if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')setLb(lbIdx-1);if(e.key==='ArrowRight')setLb(lbIdx+1);
-});
-let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)setLb(lbIdx+(dx<0?1:-1));tx=null});
-
-/* ================= parts request -> WhatsApp ================= */
-$('#ask').addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=id=>$('#'+id).value.trim();
-  const car=[v('fMake'),v('fModel')].filter(Boolean).join(' ');
-  const lines=[t('wa_hello')];
-  if(car)lines.push(`${t('wa_car')}: ${car}`);
-  lines.push(`${t('wa_part')}: ${v('fPart')}`);
-  if(v('fName'))lines.push(`${t('wa_name')}: ${v('fName')}`);
-  window.open('https://wa.me/97460038642?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
-});
-
-/* ================= hours + live open status (Qatar time) ================= */
-// day index: 0=Sun..6=Sat ; ranges in minutes
-const WEEK=d=>d===5?[[900,1290]]:[[480,780],[900,1350]];
-function fmt(m){
-  const h=Math.floor(m/60),mm=m%60,ap=h>=12?(L==='ar'?'م':'PM'):(L==='ar'?'ص':'AM'),h12=(h%12)||12;
-  return `${h12}:${String(mm).padStart(2,'0')} ${ap}`;
-}
-function qatarNow(){
-  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Qatar',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-  const g=k=>p.find(x=>x.type===k).value;
-  return{day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),min:+g('hour')*60+ +g('minute')};
-}
-function buildHours(){
-  const {day}=qatarNow();
-  $('#hrs').innerHTML=`
-   <div class="hr ${day!==5?'today':''}"><b>${t('satthu')}</b><span>${fmt(480)} – ${fmt(780)}<br>${fmt(900)} – ${fmt(1350)}</span></div>
-   <div class="hr ${day===5?'today':''}"><b>${t('fri')}</b><span>${fmt(900)} – ${fmt(1290)}</span></div>`;
-}
-function updateStatus(){
-  const {day,min}=qatarNow();let txt,open=false;
-  const cur=WEEK(day).find(([a,b])=>min>=a&&min<b);
-  if(cur){open=true;txt=`<b>${t('open')}</b> · ${t('closes')} ${fmt(cur[1])}`}
-  else{
-    const later=WEEK(day).find(([a])=>a>min);
-    if(later)txt=`<b>${t('closed')}</b> · ${t('opens')} ${fmt(later[0])}`;
-    else txt=`<b>${t('closed')}</b> · ${t('opens')} ${t('tomorrow')} ${fmt(WEEK((day+1)%7)[0][0])}`;
-  }
-  ['#status','#status2'].forEach(s=>{const el=$(s);el.classList.toggle('closed',!open);$('span',el).innerHTML=txt});
-}
-setInterval(updateStatus,60000);
-
-/* ================= scroll reveals ================= */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
-function observe(els){els.forEach(el=>io.observe(el))}
-observe($$('.rv,.rimg'));
-
-/* ================= resize ================= */
-addEventListener('resize',()=>{layoutTicker();placeNavPill();placeSvcPill(false);placePricePill(false)});
-
-/* ================= boot ================= */
-$('#yr').textContent=new Date().getFullYear();
-navLinks.forEach(a=>ro.observe(a));
-applyLang();onScroll();restartHeroTimer();
-const firstImg=slides[0].querySelector('img');
-Promise.race([Promise.all([document.fonts.ready,firstImg.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,1800))]).then(()=>{
-  $('#app').classList.add('ready');
-  requestAnimationFrame(()=>{placeNavPill();placeSvcPill(false);placePricePill(false);layoutTicker()});
-  $$('#hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),150+i*110));
-});
-})();
-</script>
+<script src="js/data.js?v=d792ed0e" defer></script>
+<script src="js/lang.js?v=d792ed0e" defer></script>
+<script src="js/site.js?v=d792ed0e" defer></script>
 </body>
 </html>
