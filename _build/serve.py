@@ -1,14 +1,38 @@
 """Local preview that behaves like Cloudflare Pages: /prices serves prices.html.
 Run:  python website/_build/serve.py   then open http://localhost:8765/"""
-import http.server, pathlib, sys
+import http.server, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 
 
+def read_headers():
+    """The rules in _headers (same format Cloudflare uses), so the preview sends the same headers."""
+    rules, cur = [], None
+    for line in (ROOT / '_headers').read_text(encoding='utf-8').splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        if not line[0].isspace():
+            cur = (re.compile('^' + re.escape(line.strip()).replace(r'\*', '.*') + '$'), [])
+            rules.append(cur)
+        elif cur:
+            k, v = line.strip().split(':', 1)
+            cur[1].append((k.strip(), v.strip()))
+    return rules
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=str(ROOT), **k)
+
+    def end_headers(self):
+        path = self.path.split('?', 1)[0]
+        for pat, hdrs in read_headers():
+            if pat.match(path):
+                for k, v in hdrs:
+                    if k.lower() != 'strict-transport-security':  # https only; this is plain http
+                        self.send_header(k, v)
+        super().end_headers()
 
     def send_head(self):
         path = self.path.split('?', 1)[0].split('#', 1)[0]

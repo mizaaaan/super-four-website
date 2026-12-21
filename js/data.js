@@ -17,7 +17,7 @@ const WA='97460038642';
    img: a photo name from the img/ folder. To remove an offer, delete its block.
    from: true shows "From" before the price (the price depends on a choice, like the oil).
    page: the address of the offer's own detail page (for example offers -> oil-change).
-     If you add a new offer, also add it to SUBPAGES in _build/build.py and run the build.
+     If you add a new offer with a page, run python _build/build.py to make its page.
    intro, inc (what's included), steps, faq: the text on the detail page.
    photos: three photo names shown on the detail page (leave it out to show no photo strip). */
 const OFFERS=[

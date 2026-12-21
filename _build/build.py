@@ -8,13 +8,19 @@ page body lives in _build/pages/<name>.html. Run from anywhere:
 It writes index.html, services.html, ... into the website folder.
 Prices, offers, services and photos are NOT here: edit js/data.js.
 """
-import hashlib, html, pathlib, re
+import base64, datetime, hashlib, html, pathlib, re
 
 AC = ' aria-current="page"'
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://superfour.pages.dev/'
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700&amp;display=swap'
+
+# Shop pin from the client's Google Maps link. The link itself comes from MAP_URL in js/data.js.
+_data = (ROOT / 'js/data.js').read_text(encoding='utf-8')
+MAP_LAT, MAP_LNG = '25.323414', '51.47286'
+MAP_LINK = re.search(r"const MAP_URL='([^']*)'", _data).group(1) or 'https://wa.me/97460038642'
+MAP_LBL = 'maps' if 'wa.me' not in MAP_LINK else 'maps_ask'
 
 # name, url path, nav key, banner photo, banner title key, banner text key, Google description
 PAGES = [
@@ -52,9 +58,9 @@ def href(name):
 VER = hashlib.md5(b''.join((ROOT / f).read_bytes() for f in ['css/site.css', 'js/data.js', 'js/lang.js', 'js/site.js'])).hexdigest()[:8]
 
 JSONLD = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=2","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=2","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},"geo":{"@type":"GeoCoordinates","latitude":%s,"longitude":%s},"hasMap":"%s",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"21:30"}]}
-</script>''' % (BASE, BASE, BASE)
+</script>''' % (BASE, BASE, BASE, MAP_LAT, MAP_LNG, MAP_LINK)
 
 
 def head(name, path, title, desc, img):
@@ -196,7 +202,7 @@ def footer(name):
         <a class="ph" href="tel:+97460038642">6003 8642</a>
         <a class="ph" href="tel:+97477630749">7763 0749</a>
         <a href="https://wa.me/97460038642" target="_blank" rel="noopener" data-i18n="cta_wa">WhatsApp us</a>
-        <a class="mapbtn" href="https://wa.me/97460038642" target="_blank" rel="noopener"><span class="maplbl">Ask for our location</span></a>
+        <a class="mapbtn" href="{MAP_LINK}" target="_blank" rel="noopener"><span class="maplbl">{EN[MAP_LBL]}</span></a>
       </div>
       <div class="fcol">
         <h4 data-i18n="hours">Opening hours</h4>
@@ -252,7 +258,7 @@ VISIT = f'''<div class="visit">
         <div class="ov">
           <h3 data-i18n="findus">Find us</h3>
           <p data-i18n="addr">{EN['addr']}</p>
-          <a class="btn btn-fill mapbtn" href="https://wa.me/97460038642" target="_blank" rel="noopener"><span class="maplbl">Ask for our location</span>
+          <a class="btn btn-fill mapbtn" href="{MAP_LINK}" target="_blank" rel="noopener"><span class="maplbl">{EN[MAP_LBL]}</span>
             {ARR}</a>
         </div>
       </div>
@@ -264,9 +270,6 @@ VISIT_NOPHOTO = VISIT_NOPHOTO.replace('<div class="visit">', '<div class="visit 
 assert 'photo-card' not in VISIT_NOPHOTO
 
 # ---- shop location map: {{MAP}} in page bodies (Visit), and MAP_SEC under the band on every offer page.
-# Pin from the client's Google Maps link (https://maps.app.goo.gl/weTSoj7bgRMmWDPa7).
-MAP_LAT, MAP_LNG = '25.323414', '51.47286'
-MAP_LINK = 'https://maps.app.goo.gl/weTSoj7bgRMmWDPa7'
 MAP_DIR = f'https://www.google.com/maps/dir/?api=1&amp;destination={MAP_LAT},{MAP_LNG}'
 MAP_EMBED = f'https://www.google.com/maps?q={MAP_LAT},{MAP_LNG}&amp;z=17&amp;output=embed'
 MAP = f'''<div class="mapframe rv">
@@ -328,7 +331,6 @@ for name, path, key, img, hkey, pkey, desc in PAGES:
 
 # ---- one detail page per offer in js/data.js (page:'...'), all from _build/pages/offer.html.
 # The banner text below is the English fallback; site.js fills in the full page in either language.
-_data = (ROOT / 'js/data.js').read_text(encoding='utf-8')
 OFFER_PAGES = []
 for m in re.finditer(r"\{page:'([\w-]+)', img:'([\w-]+)'", _data):
     rest = _data[m.end():]
@@ -348,3 +350,40 @@ for slug, img, t, intro in OFFER_PAGES:
 '''
     write_page(slug, slug, 'offers', f'{t_h} offer — Super Four Car Repair, Qatar', intro_h, img, top, offer_body,
                f' data-offer="{slug}"', MAP_SEC)
+
+
+# ---- sitemap.xml: every page above, dated today
+today = datetime.date.today().isoformat()
+urls = [(path, '1.0' if not path else '0.9' if path in ('services', 'offers', 'prices') else '0.8', 'monthly')
+        for _, path, *_ in PAGES] + [(slug, '0.8', 'weekly') for slug, *_ in OFFER_PAGES]
+(ROOT / 'sitemap.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n'
+              for p, pr, f in urls) + '</urlset>\n', encoding='utf-8')
+print('built sitemap.xml', len(urls), 'pages')
+
+
+# ---- Content-Security-Policy in _headers: the browser only runs our own files and the two
+# small inline scripts in the head (allowed by their fingerprints below), so injected code can't run.
+def sha(s):
+    return "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
+
+
+H = head('index', '', '', '', None)
+inline = re.findall(r'<script>(.*?)</script>', H, re.S)
+handlers = re.findall(r' on\w+="([^"]*)"', H)
+CSP = '; '.join([
+    "default-src 'self'",
+    "script-src 'self' " + ' '.join(map(sha, inline)) + " 'unsafe-hashes' " + ' '.join(map(sha, handlers))
+    + ' https://static.cloudflareinsights.com',
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    "frame-src https://www.google.com https://maps.google.com",
+    "connect-src 'self' https://cloudflareinsights.com",
+    "manifest-src 'self'", "base-uri 'self'", "form-action 'self'", "object-src 'none'",
+    "frame-ancestors 'self'", "upgrade-insecure-requests"])
+hp = ROOT / '_headers'
+hs = re.sub(r'\n  Content-Security-Policy: [^\n]*', '', hp.read_text(encoding='utf-8'))
+hp.write_text(hs.replace('/*\n', f'/*\n  Content-Security-Policy: {CSP}\n', 1), encoding='utf-8')
+print('updated _headers CSP')
