@@ -524,7 +524,7 @@ html[lang=ar] .obox .lbl{letter-spacing:0;font-size:13px}
 .oils{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .oil{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .5s var(--ease)}
 .oil:hover{border-color:var(--amber);transform:translateY(-4px)}
-.oil-img{aspect-ratio:3/4;overflow:hidden;background:#110d0c}
+.oil-img{aspect-ratio:1/1;overflow:hidden;background:#eceef0}
 .oil-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .oil:hover .oil-img img{transform:scale(1.04)}
 .oil b{padding:14px 16px 0;font-size:16px;font-weight:600}
@@ -568,3 +568,12 @@ html[dir=rtl] .oil em .arr{transform:scaleX(-1)}
   .ofaq summary{padding:18px 18px;font-size:15.5px}
   .ofaq details p{padding:0 18px 20px}
 }
+
+/* oil prices + "From" label */
+.oc-price b em.from{font-style:normal;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.02em;margin-inline-end:7px;vertical-align:middle}
+.oil-pr{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 16px 0;padding-top:12px;border-top:1px solid var(--line)}
+.oil-pr small{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+html[lang=ar] .oil-pr small{letter-spacing:0;font-size:12.5px}
+.oil-pr strong{font-size:28px;font-weight:300;color:var(--amber);letter-spacing:-.02em;line-height:1}
+.oil-pr strong i{font-style:normal;font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:4px;letter-spacing:.04em}
+@media (max-width:700px){.oil-pr{margin:10px 12px 0}.oil-pr strong{font-size:24px}}

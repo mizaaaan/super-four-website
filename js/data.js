@@ -15,12 +15,13 @@ const WA='97460038642';
    was: normal price, now: offer price (0 = FREE). hot: true highlights the card
    (the first "hot" offer is also shown on the home page).
    img: a photo name from the img/ folder. To remove an offer, delete its block.
+   from: true shows "From" before the price (the price depends on a choice, like the oil).
    page: the address of the offer's own detail page (for example offers -> oil-change).
      If you add a new offer, also add it to SUBPAGES in _build/build.py and run the build.
    intro, inc (what's included), steps, faq: the text on the detail page.
    photos: three photo names shown on the detail page. */
 const OFFERS=[
- {page:'oil-change', img:'oil-wall', hot:true, was:180, now:129,
+ {page:'oil-change', img:'oil-wall', hot:true, was:180, now:129, from:true,
   photos:['oil-filters','oil-drain','fluids'], options:'OILS',
   en:{tag:'Most popular', t:'Oil change package', items:['Engine oil (up to 4 litres)','New oil filter','Fitting labour included','Free 20-point check'],
    intro:'Engine oil, a new oil filter and the fitting labour in one price, plus a free 20-point check. Most cars are done while you wait.',
@@ -106,16 +107,18 @@ const OFFERS=[
         ['هل تمسحون ضوء التحذير؟','نعم، بعد إصلاح العطل حتى لا يعود الضوء.']]}},
 ];
 
-/* ===== OILS on the oil change page: photo, brand, grade (shown under each photo) ===== */
+/* ===== OILS on the oil change page — DEMO PRICES, confirm with the client =====
+   photo, brand, grade, brand in Arabic, package price in QAR (oil up to 4 L + matching filter + labour).
+   The cheapest price here should match "now" of the oil change offer above. */
 const OILS=[
- ['oil-toyota-5w30','Toyota','5W-30 SP','تويوتا'],
- ['oil-toyota-10w30','Toyota','10W-30 SN','تويوتا'],
- ['oil-lexus-5w40','Lexus','5W-40 SP','لكزس'],
- ['oil-nissan-5w30','Nissan','5W-30','نيسان'],
- ['oil-nissan-20w50','Nissan','20W-50','نيسان'],
- ['oil-honda','Honda','Synthetic','هوندا'],
- ['oil-qatol-5w30','QATOL Tierra ST','5W-30 SP','قطول'],
- ['oil-qatol-20w50','QATOL Tierra ML','20W-50','قطول'],
+ ['oil-qatol-20w50','QATOL Tierra ML','20W-50 SL','قطول تييرا ML',129],
+ ['oil-nissan-20w50','Nissan','20W-50 SN','نيسان',139],
+ ['oil-toyota-10w30','Toyota','10W-30 SN','تويوتا',149],
+ ['oil-qatol-5w30','QATOL Tierra ST','5W-30 SP','قطول تييرا ST',159],
+ ['oil-nissan-5w30','Nissan','5W-30 SP Fully synthetic','نيسان',179],
+ ['oil-toyota-5w30','Toyota','5W-30 SP Synthetic','تويوتا',179],
+ ['oil-honda','Honda','5W-30 SP Synthetic','هوندا',179],
+ ['oil-lexus-5w40','Lexus','5W-40 SP Synthetic','لكزس',199],
 ];
 
 /* ===== PRICE LIST: [group, English name, Arabic name, price in QAR] =====

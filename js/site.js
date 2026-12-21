@@ -214,7 +214,7 @@ if(svcList){
 function offerParts(o){
   const c=o[L]||o.en, free=!o.now, pct=free?100:Math.round((1-o.now/o.was)*100);
   return{c,free,
-    price:free?`<b>${t('of_free')}</b>`:`<b>${o.now}<small>${t('qar')}</small></b>`,
+    price:free?`<b>${t('of_free')}</b>`:`<b>${o.from?`<em class="from">${t('from')}</em>`:''}${o.now}<small>${t('qar')}</small></b>`,
     was:o.was?`<span class="oc-was">${t('of_was')} <s>${o.was} ${t('qar')}</s></span>`:'',
     save:o.was?`<span class="oc-save"><span dir="ltr">${free?t('of_free'):'-'+pct+'%'}</span>${free?'':`<small>${t('of_save')}</small>`}</span>`:'',
     href:waLink(`${t('of_wa')} ${c.t} (${free?t('of_free'):o.now+' '+t('qar')})`)};
@@ -261,13 +261,14 @@ function buildOfferPage(){
 <p class="onote">${t('od_note')}</p></div></div>`;
   const oils=$('#oils');
   if(o.options==='OILS'&&typeof OILS!=='undefined'){oils.hidden=false;
-    $('#oOils').innerHTML=OILS.map(([img,b,g,bar])=>`<a class="oil rv" href="${waLink(`${t('od_oil_wa')} ${b} ${g}`)}" target="_blank" rel="noopener">
-<div class="oil-img"><img src="img/${img}.webp" alt="${b} ${g}" loading="lazy"></div><b>${L==='ar'?bar:b}</b><span dir="ltr">${g}</span><em>${t('od_ask')}${ARR}</em></a>`).join('')}
+    $('#oOils').innerHTML=OILS.map(([img,b,g,bar,pr])=>`<a class="oil rv" href="${waLink(`${t('od_oil_wa')} ${b} ${g} (${pr} ${t('qar')})`)}" target="_blank" rel="noopener">
+<div class="oil-img"><img src="img/${img}.webp?v=2" alt="${b} ${g}" loading="lazy"></div><b>${L==='ar'?bar:b}</b><span dir="ltr">${g}</span>
+<div class="oil-pr"><small>${t('od_pkg')}</small><strong>${pr}<i>${t('qar')}</i></strong></div><em>${t('od_ask')}${ARR}</em></a>`).join('')}
   else oils.hidden=true;
   $('#oSteps').innerHTML=[[t('od_s1t'),t('od_s1d')],[t('od_s2t'),t('od_s2d')],...c.steps]
     .map(([h,d],i)=>`<li class="rv"><span class="n">${i+1}</span><h3>${h}</h3><p>${d}</p></li>`).join('');
   $('#oPhotos').innerHTML=o.photos.map(img=>{const g=GALLERY.find(x=>x[0]===img),cap=g?(L==='ar'?g[3]:g[2]):(OFFER_CAPS[img]||[])[L==='ar'?1:0]||'';
-    return `<figure class="oph rv"><img src="img/${img}${g?'-s':''}.webp" alt="${cap}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`}).join('');
+    return `<figure class="oph rv"><img src="img/${img}${g?'-s.webp':'.webp?v=2'}" alt="${cap}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`}).join('');
   $('#oFaq').innerHTML=c.faq.map(([q,a])=>`<details class="rv"><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
   $('#oMore').innerHTML=OFFERS.filter(x=>x!==o).map(offerCard).join('');
   observe($$('.rv:not(.in)',main));
