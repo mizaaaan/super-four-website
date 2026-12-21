@@ -577,3 +577,11 @@ html[lang=ar] .oil-pr small{letter-spacing:0;font-size:12.5px}
 .oil-pr strong{font-size:28px;font-weight:300;color:var(--amber);letter-spacing:-.02em;line-height:1}
 .oil-pr strong i{font-style:normal;font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:4px;letter-spacing:.04em}
 @media (max-width:700px){.oil-pr{margin:10px 12px 0}.oil-pr strong{font-size:24px}}
+
+/* =================== SHOP MAP (offer detail pages, under the CTA band) =================== */
+.mapwrap{padding-top:clamp(64px,8vw,112px)}
+.mapframe{position:relative;height:clamp(320px,42vw,520px);background:#141110;overflow:hidden;border:1px solid var(--line)}
+.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.mapacts .btn{width:auto;margin:0}
+@media (max-width:700px){.mapacts .btn{flex:1 1 100%}}

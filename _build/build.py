@@ -237,13 +237,37 @@ VISIT = f'''<div class="visit">
     </div>'''
 
 
+# ---- shop location map, shown under the "Ready when you are" band on every offer detail page.
+# Pin from the client's Google Maps link (https://maps.app.goo.gl/weTSoj7bgRMmWDPa7).
+MAP_LAT, MAP_LNG = '25.323414', '51.47286'
+MAP_LINK = 'https://maps.app.goo.gl/weTSoj7bgRMmWDPa7'
+MAP_DIR = f'https://www.google.com/maps/dir/?api=1&amp;destination={MAP_LAT},{MAP_LNG}'
+MAP_EMBED = f'https://www.google.com/maps?q={MAP_LAT},{MAP_LNG}&amp;z=17&amp;output=embed'
+MAP_SEC = f'''<section class="sec tight mapwrap" id="location">
+  <div class="wrap">
+    <div class="sh">
+      <div class="rv"><h2 data-i18n-html="od_loc_h">{EN['od_loc_h']}</h2></div>
+      <div class="side rv"><p data-i18n="od_loc_p">{EN['od_loc_p']}</p></div>
+    </div>
+    <div class="mapframe rv">
+      <iframe src="{MAP_EMBED}" title="Super Four on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="mapacts rv">
+      <a class="btn btn-fill" href="{MAP_DIR}" target="_blank" rel="noopener"><span data-i18n="dir">{EN['dir']}</span>{ARR}</a>
+      <a class="btn btn-line" href="{MAP_LINK}" target="_blank" rel="noopener"><span data-i18n="maps">{EN['maps']}</span>{ARR}</a>
+    </div>
+  </div>
+</section>
+'''
+
+
 def fill(body):
     body = body.replace('{{FACTS}}', FACTS).replace('{{VISIT}}', VISIT).replace('{{ARR}}', ARR)
     body = body.replace('{{WA_ICON}}', WA_ICON).replace('{{INFO}}', INFO_ICON).replace('{{PHONE}}', PHONE_ICON)
     return re.sub(r'\{\{t:(\w+)\}\}', lambda m: EN[m.group(1)], body)
 
 
-def write_page(name, path, nav, title, desc, img, top, body, attrs=''):
+def write_page(name, path, nav, title, desc, img, top, body, attrs='', after=''):
     page = '\n'.join([
         head(name, path, title, desc, img),
         f'<body data-page="{"home" if nav == "index" else nav}"{attrs}>',
@@ -252,6 +276,7 @@ def write_page(name, path, nav, title, desc, img, top, body, attrs=''):
         top,
         body,
         BAND if nav not in ('index', 'visit') else '',
+        after,
         footer(nav),
         LIGHTBOX if name == 'workshop' else '',
         '</div>',
@@ -295,4 +320,4 @@ for slug, img, t, intro in OFFER_PAGES:
 </section>
 '''
     write_page(slug, slug, 'offers', f'{t_h} offer — Super Four Car Repair, Qatar', intro_h, img, top, offer_body,
-               f' data-offer="{slug}"')
+               f' data-offer="{slug}"', MAP_SEC)
