@@ -200,7 +200,7 @@ LIGHTBOX = '''
   <button class="nx" aria-label="Next"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div>'''
 
-# reusable blocks for page bodies: {{FACTS}}, {{VISIT}}, {{ARR}}, {{WA_ICON}}, {{INFO}}, {{PHONE}}, {{t:key}}
+# reusable blocks for page bodies: {{FACTS}}, {{VISIT}}, {{MAP}}, {{ARR}}, {{WA_ICON}}, {{INFO}}, {{PHONE}}, {{t:key}}
 FACTS = '''<div class="facts">
   <div class="wrap">
     <div class="fact rv"><b data-i18n-html="f1b">{f1b}</b><span data-i18n="f1s">{f1s}</span></div>
@@ -237,32 +237,33 @@ VISIT = f'''<div class="visit">
     </div>'''
 
 
-# ---- shop location map, shown under the "Ready when you are" band on every offer detail page.
+# ---- shop location map: {{MAP}} in page bodies (Visit), and MAP_SEC under the band on every offer page.
 # Pin from the client's Google Maps link (https://maps.app.goo.gl/weTSoj7bgRMmWDPa7).
 MAP_LAT, MAP_LNG = '25.323414', '51.47286'
 MAP_LINK = 'https://maps.app.goo.gl/weTSoj7bgRMmWDPa7'
 MAP_DIR = f'https://www.google.com/maps/dir/?api=1&amp;destination={MAP_LAT},{MAP_LNG}'
 MAP_EMBED = f'https://www.google.com/maps?q={MAP_LAT},{MAP_LNG}&amp;z=17&amp;output=embed'
+MAP = f'''<div class="mapframe rv">
+  <iframe src="{MAP_EMBED}" title="Super Four on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div>
+<div class="mapacts rv">
+  <a class="btn btn-fill" href="{MAP_DIR}" target="_blank" rel="noopener"><span data-i18n="dir">{EN['dir']}</span>{ARR}</a>
+  <a class="btn btn-line" href="{MAP_LINK}" target="_blank" rel="noopener"><span data-i18n="maps">{EN['maps']}</span>{ARR}</a>
+</div>'''
 MAP_SEC = f'''<section class="sec tight mapwrap" id="location">
   <div class="wrap">
     <div class="sh">
       <div class="rv"><h2 data-i18n-html="od_loc_h">{EN['od_loc_h']}</h2></div>
       <div class="side rv"><p data-i18n="od_loc_p">{EN['od_loc_p']}</p></div>
     </div>
-    <div class="mapframe rv">
-      <iframe src="{MAP_EMBED}" title="Super Four on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
-    <div class="mapacts rv">
-      <a class="btn btn-fill" href="{MAP_DIR}" target="_blank" rel="noopener"><span data-i18n="dir">{EN['dir']}</span>{ARR}</a>
-      <a class="btn btn-line" href="{MAP_LINK}" target="_blank" rel="noopener"><span data-i18n="maps">{EN['maps']}</span>{ARR}</a>
-    </div>
+    {MAP}
   </div>
 </section>
 '''
 
 
 def fill(body):
-    body = body.replace('{{FACTS}}', FACTS).replace('{{VISIT}}', VISIT).replace('{{ARR}}', ARR)
+    body = body.replace('{{FACTS}}', FACTS).replace('{{VISIT}}', VISIT).replace('{{MAP}}', MAP).replace('{{ARR}}', ARR)
     body = body.replace('{{WA_ICON}}', WA_ICON).replace('{{INFO}}', INFO_ICON).replace('{{PHONE}}', PHONE_ICON)
     return re.sub(r'\{\{t:(\w+)\}\}', lambda m: EN[m.group(1)], body)
 
