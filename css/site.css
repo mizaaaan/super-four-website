@@ -586,3 +586,5 @@ html[lang=ar] .oil-pr small{letter-spacing:0;font-size:12.5px}
 .mapacts .btn{width:auto;margin:0}
 @media (max-width:700px){.mapacts .btn{flex:1 1 100%}}
 .vmap{margin-top:16px}
+.visit.two{grid-template-columns:1fr 1fr}
+@media (max-width:700px){.visit.two{grid-template-columns:1fr}}

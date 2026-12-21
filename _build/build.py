@@ -236,6 +236,10 @@ VISIT = f'''<div class="visit">
       </div>
     </div>'''
 
+# Visit page: same cards without the shop photo card (the map sits right below them)
+VISIT_NOPHOTO = VISIT[:VISIT.index('\n      <div class="vc photo-card')] + '\n    </div>'
+VISIT_NOPHOTO = VISIT_NOPHOTO.replace('<div class="visit">', '<div class="visit two">', 1)
+assert 'photo-card' not in VISIT_NOPHOTO
 
 # ---- shop location map: {{MAP}} in page bodies (Visit), and MAP_SEC under the band on every offer page.
 # Pin from the client's Google Maps link (https://maps.app.goo.gl/weTSoj7bgRMmWDPa7).
@@ -263,7 +267,7 @@ MAP_SEC = f'''<section class="sec tight mapwrap" id="location">
 
 
 def fill(body):
-    body = body.replace('{{FACTS}}', FACTS).replace('{{VISIT}}', VISIT).replace('{{MAP}}', MAP).replace('{{ARR}}', ARR)
+    body = body.replace('{{FACTS}}', FACTS).replace('{{VISIT_NOPHOTO}}', VISIT_NOPHOTO).replace('{{VISIT}}', VISIT).replace('{{MAP}}', MAP).replace('{{ARR}}', ARR)
     body = body.replace('{{WA_ICON}}', WA_ICON).replace('{{INFO}}', INFO_ICON).replace('{{PHONE}}', PHONE_ICON)
     return re.sub(r'\{\{t:(\w+)\}\}', lambda m: EN[m.group(1)], body)
 
