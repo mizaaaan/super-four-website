@@ -13,7 +13,7 @@ import hashlib, html, pathlib, re
 AC = ' aria-current="page"'
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = 'https://super-four-website.pages.dev/'
+BASE = 'https://superfour.pages.dev/'
 
 # name, url path, nav key, banner photo, banner title key, banner text key, Google description
 PAGES = [

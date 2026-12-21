@@ -1,6 +1,6 @@
 # Super Four for Trading and Services: website
 
-A static site with 7 pages, hosted on Cloudflare Pages. Live at https://super-four-website.pages.dev.
+A static site with 7 pages and 4 offer pages, hosted on Cloudflare Pages (project `superfour`). Live at https://superfour.pages.dev.
 
 Every push to `main` on GitHub goes live by itself in about a minute.
 
@@ -84,8 +84,8 @@ Then open http://localhost:8765. This preview opens `/prices` the same way Cloud
 
 ## When the client buys a domain
 
-1. In Cloudflare, open the `super-four-website` Pages project, then **Custom domains**, then **Set up a domain**.
-2. Replace `https://super-four-website.pages.dev` with the new address in:
+1. In Cloudflare, open the `superfour` Pages project, then **Custom domains**, then **Set up a domain**.
+2. Replace `https://superfour.pages.dev` with the new address in:
    - `_build/build.py` (the `BASE` line), then rebuild
    - `robots.txt`
    - `sitemap.xml`
