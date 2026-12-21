@@ -493,33 +493,3 @@ html[dir=rtl] .svc-prices h4 a svg{transform:scaleX(-1)}
   .fcol .hrs{max-width:340px}
   .vc{min-height:0}
 }
-
-/* =================== MAP + LOCATION BLOCK (Offers, Visit) =================== */
-.mapsec{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:stretch}
-.mapframe{position:relative;min-height:520px;background:#141110;overflow:hidden;border:1px solid var(--line)}
-.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.mapinfo{background:var(--card);display:flex;flex-direction:column;min-width:0}
-.mapphoto{aspect-ratio:16/9;overflow:hidden;background:#141110}
-.mapphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-.mapbody{padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;flex:1}
-.mapbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:500}
-html[lang=ar] .mapbody h3{letter-spacing:0;font-size:14px}
-.mapbody>p{color:#d6ccc6;font-weight:300;font-size:15px}
-.mapphones{display:flex;gap:10px 24px;flex-wrap:wrap}
-.mapphones a{direction:ltr;unicode-bidi:isolate;font-size:22px;font-weight:300;color:#fff;transition:color .25s}
-.mapphones a:hover{color:var(--amber)}
-.mapbody .acts{margin-top:4px}
-.mapbody .acts .btn{width:auto;margin:0}
-.mapbody .lnk{align-self:flex-start}
-@media (max-width:1100px){
-  .mapsec{grid-template-columns:1fr}
-  .mapframe{min-height:380px}
-  .mapinfo{display:grid;grid-template-columns:1fr 1fr}
-  .mapphoto{aspect-ratio:auto;min-height:100%}
-}
-@media (max-width:700px){
-  .mapinfo{display:flex}
-  .mapphoto{aspect-ratio:16/10;min-height:0}
-  .mapframe{min-height:320px}
-  .mapbody .acts .btn{flex:1 1 100%}
-}
