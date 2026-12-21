@@ -130,10 +130,15 @@ const tickEase=(x=>{
   const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,dX=t=>(3*ax*t+2*bx)*t+cx;
   return x=>{let t=x;for(let i=0;i<8;i++){const d=dX(t);if(Math.abs(d)<1e-6)break;t-=(X(t)-x)/d}return Y(Math.max(0,Math.min(1,t)))};
 })();
+/* slides 2-4 only download once the page has loaded (or when someone picks one) */
+function slideImg(s){const im=s&&s.querySelector('img[data-src]');if(im){im.srcset=im.dataset.srcset||'';im.src=im.dataset.src;im.removeAttribute('data-src')}return s&&s.querySelector('img')}
+addEventListener('load',()=>setTimeout(()=>slides.forEach(slideImg),800));
 function heroGo(i,user){
   if(user)restartHeroTimer();
   heroQ(async()=>{
     if(i===hIdx)return;
+    const im=slideImg(slides[i]);
+    if(im&&!im.complete)await Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
     const from=hIdx,to=i,old=slides[from],nw=slides[to];hIdx=to;
     const p0=tickPos;
     tween(.62,e=>{tickPos=p0+(to-p0)*e;layoutTicker()},tickEase);
@@ -414,10 +419,10 @@ $$('#yr').forEach(e=>e.textContent=new Date().getFullYear());
 navLinks.forEach(a=>ro.observe(a));
 applyLang();onScroll();restartHeroTimer();
 observe($$('.rv,.rimg'));
-const firstImg=$('.slide img')||$('.phero > img');
-Promise.race([Promise.all([document.fonts.ready,firstImg?firstImg.decode().catch(()=>{}):0]),new Promise(r=>setTimeout(r,1800))]).then(()=>{
-  $('#app').classList.add('ready');
-  requestAnimationFrame(()=>{relayout();layoutTicker()});
-  $$('#hero .rv,.phero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),150+i*110));
+/* show the page straight away: no waiting for fonts or photos */
+requestAnimationFrame(()=>{
+  $('#app').classList.add('ready');relayout();layoutTicker();
+  $$('#hero .rv,.phero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),60+i*90));
 });
+if(document.fonts)document.fonts.ready.then(()=>{relayout();layoutTicker()});
 })();

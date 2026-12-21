@@ -15,8 +15,11 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
-#app{opacity:0;transition:opacity .7s ease}
-#app.ready{opacity:1}
+/* the page shows at once; only Arabic visitors get a short fade so they never see English first */
+#app{transition:opacity .4s ease}
+html.wait #app{opacity:0;animation:sfshow 0s 2.5s forwards}
+html.wait #app.ready{opacity:1}
+@keyframes sfshow{to{opacity:1}}
 
 /* ---------- header ---------- */
 header{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:50;display:flex;align-items:center;gap:28px;padding-inline:var(--pad);transition:background .45s ease,border-color .45s ease;border-bottom:1px solid transparent}

@@ -14,6 +14,7 @@ AC = ' aria-current="page"'
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://superfour.pages.dev/'
+FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700&amp;display=swap'
 
 # name, url path, nav key, banner photo, banner title key, banner text key, Google description
 PAGES = [
@@ -58,7 +59,7 @@ JSONLD = '''<script type="application/ld+json">
 
 def head(name, path, title, desc, img):
     url = BASE + path
-    preload = 'img/front-night.webp?v=2' if name == 'index' else f'img/{img}.webp' + ('?v=2' if img == 'front-day' else '')
+    preload = preload_tag('front-night', '?v=2') if name == 'index' else preload_tag(img, '?v=2' if img == 'front-day' else '')
     return f'''<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -86,9 +87,11 @@ def head(name, path, title, desc, img):
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{{if(localStorage.getItem('sf-lang')==='ar')document.documentElement.classList.add('wait')}}catch(e){{}}</script>
 <link rel="stylesheet" href="css/site.css?v={VER}">
-<link rel="preload" as="image" href="{preload}">
+{preload}
+<link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 {JSONLD if name in ('index', 'visit') else ''}
 <noscript><style>#app{{opacity:1!important}}.rv{{opacity:1!important;transform:none!important}}.rimg>img,.rimg img{{clip-path:none!important}}</style></noscript>
 </head>'''
@@ -128,11 +131,30 @@ def header(name):
 '''
 
 
+# Big photos: phones (any screen up to 700px wide) get the 1024px "-m" copy made by
+# _tools/make_medium.py, everything bigger gets the full 1536px photo.
+SIZES = '(max-width: 700px) 340px, 100vw'
+
+
+def photo(img, ver=''):
+    """src/srcset/sizes attributes for a full-width photo."""
+    if not (ROOT / f'img/{img}-m.webp').exists():
+        return f'src="img/{img}.webp{ver}"'
+    return f'src="img/{img}.webp{ver}" srcset="img/{img}-m.webp 1024w, img/{img}.webp{ver} 1536w" sizes="{SIZES}"'
+
+
+def preload_tag(img, ver=''):
+    if not (ROOT / f'img/{img}-m.webp').exists():
+        return f'<link rel="preload" as="image" href="img/{img}.webp{ver}" fetchpriority="high">'
+    return (f'<link rel="preload" as="image" href="img/{img}.webp{ver}" '
+            f'imagesrcset="img/{img}-m.webp 1024w, img/{img}.webp{ver} 1536w" imagesizes="{SIZES}" fetchpriority="high">')
+
+
 def banner(name, img, hkey, pkey):
     pos = ' style="object-position:85% 35%"' if img == 'front-day' else ''
     ver = '?v=2' if img == 'front-day' else ''
     return f'''<section class="phero">
-  <img src="img/{img}.webp{ver}" alt=""{pos}>
+  <img {photo(img, ver)} alt=""{pos} fetchpriority="high">
   <div class="wrap">
     <nav class="crumbs rv" aria-label="Breadcrumb"><a href="./" data-i18n="nav_home">Home</a><i>/</i><span data-i18n="{dict((n, k) for n, _, k, *_ in PAGES)[name]}">{EN[dict((n, k) for n, _, k, *_ in PAGES)[name]]}</span></nav>
     <h1 class="rv" data-i18n-html="{hkey}">{EN[hkey]}</h1>
@@ -316,7 +338,7 @@ offer_body = fill((ROOT / '_build/pages/offer.html').read_text(encoding='utf-8')
 for slug, img, t, intro in OFFER_PAGES:
     t_h, intro_h = html.escape(t), html.escape(intro)
     top = f'''<section class="phero">
-  <img src="img/{img}.webp" alt="">
+  <img {photo(img)} alt="" fetchpriority="high">
   <div class="wrap">
     <nav class="crumbs rv" aria-label="Breadcrumb"><a href="./" data-i18n="nav_home">Home</a><i>/</i><a href="offers" data-i18n="nav_offers">Offers</a><i>/</i><span data-of="t">{t_h}</span></nav>
     <h1 class="rv" data-of="t">{t_h}</h1>
