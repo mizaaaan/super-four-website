@@ -6,7 +6,7 @@
 
 /* ===== MAP LINK. Paste the shop's Google Maps link between the quotes (Share > Copy link).
    While it is empty, the location buttons ask for the location on WhatsApp instead. */
-const MAP_URL='';
+const MAP_URL='https://maps.app.goo.gl/weTSoj7bgRMmWDPa7';
 
 /* ===== PHONE / WHATSAPP (digits only, with country code) ===== */
 const WA='97460038642';
