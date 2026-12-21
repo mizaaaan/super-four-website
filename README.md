@@ -39,7 +39,8 @@ Links straight to one service or price group also work, for example `/services#a
 
 Changes here show on every page at once. Run `python _build/build.py` afterwards (see below) so visitors' browsers pick up the new file straight away instead of within a day.
 
-- **`MAP_URL`**: the shop's Google Maps link. While it is empty, every "Find us" button asks for the location on WhatsApp instead.
+- **`MAP_LAT` / `MAP_LNG`**: the shop's pin. The map on the Offers and Visit pages and the "Get directions" button are built from these, so run `python _build/build.py` after changing them.
+- **`MAP_URL`**: the shop's Google Maps share link, used by every "Open in Google Maps" button.
 - **`OFFERS`**: the offers. The first offer with `hot: true` is also the "Offer of the month" on the home page. Each offer has:
   - `was`: the normal price
   - `now`: the offer price (`0` shows "FREE")
@@ -95,3 +96,11 @@ Then open http://localhost:8765. This preview opens `/prices` the same way Cloud
 ## Cloudflare Pages settings
 
 No framework and no build command. The output directory is `/`. The `.html` pages are committed already built, so Cloudflare only serves files.
+
+## Social-media offer cards
+
+The offer pictures for Facebook, Instagram, TikTok and WhatsApp are made from `OFFERS` in `js/data.js` by
+`_tools/cards/make_cards.mjs` (in the client folder, outside this repo). After changing an offer, run
+`node make_cards.mjs` there: it remakes every card in "Super Four Photos (Social Media)/Offer cards"
+and the Offers page's link-preview picture `img/og-offers.jpg`. Change the `?v=` number for `og-offers` in
+`_build/build.py` so WhatsApp picks up the new picture.

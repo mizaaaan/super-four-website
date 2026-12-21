@@ -39,6 +39,17 @@ en_block = lang[lang.index('en:{'):lang.index('\n ar:{')]
 for k, v in re.findall(r'(\w+):"((?:[^"\\]|\\.)*)"', en_block):
     EN[k] = html.escape(v, quote=False).replace('&lt;em&gt;', '<em>').replace('&lt;/em&gt;', '</em>')
 
+# shop location, read from js/data.js so it is edited in one place
+_data = (ROOT / 'js/data.js').read_text(encoding='utf-8')
+MAP_LAT = re.search(r'MAP_LAT=([\d.]+)', _data).group(1)
+MAP_LNG = re.search(r'MAP_LNG=([\d.]+)', _data).group(1)
+MAP_URL = re.search(r"const MAP_URL='([^']+)'", _data).group(1)
+MAP_DIR = f'https://www.google.com/maps/dir/?api=1&amp;destination={MAP_LAT},{MAP_LNG}'
+MAP_EMBED = f'https://www.google.com/maps?q={MAP_LAT},{MAP_LNG}&amp;z=17&amp;output=embed'
+
+# link-preview picture per page (WhatsApp, Facebook); others use the shop photo
+OG = {'offers': 'img/og-offers.jpg?v=1'}
+
 ARR = '<svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>'
 WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>'
 PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" stroke="currentColor" stroke-width="1.5"/></svg>'
@@ -51,9 +62,9 @@ def href(name):
 VER = hashlib.md5(b''.join((ROOT / f).read_bytes() for f in ['css/site.css', 'js/data.js', 'js/lang.js', 'js/site.js'])).hexdigest()[:8]
 
 JSONLD = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=2","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=2","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},"geo":{"@type":"GeoCoordinates","latitude":%s,"longitude":%s},"hasMap":"%s",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"21:30"}]}
-</script>''' % (BASE, BASE, BASE)
+</script>''' % (BASE, BASE, BASE, MAP_LAT, MAP_LNG, MAP_URL)
 
 
 def head(name, path, title, desc, img):
@@ -73,7 +84,7 @@ def head(name, path, title, desc, img):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}img/og-image.jpg?v=2">
+<meta property="og:image" content="{BASE}{OG.get(name, 'img/og-image.jpg?v=2')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Super Four workshop and spare parts shop at night">
@@ -200,7 +211,7 @@ LIGHTBOX = '''
   <button class="nx" aria-label="Next"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div>'''
 
-# reusable blocks for page bodies: {{FACTS}}, {{VISIT}}, {{ARR}}, {{WA_ICON}}, {{INFO}}, {{PHONE}}, {{t:key}}
+# reusable blocks for page bodies: {{FACTS}}, {{VISIT}}, {{MAP}}, {{ARR}}, {{WA_ICON}}, {{INFO}}, {{PHONE}}, {{t:key}}
 FACTS = '''<div class="facts">
   <div class="wrap">
     <div class="fact rv"><b data-i18n-html="f1b">{f1b}</b><span data-i18n="f1s">{f1s}</span></div>
@@ -237,8 +248,30 @@ VISIT = f'''<div class="visit">
     </div>'''
 
 
+MAP = f'''<div class="mapsec">
+      <div class="mapframe rv">
+        <iframe src="{MAP_EMBED}" title="Super Four on Google Maps" data-i18n-title="map_t" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="mapinfo rv">
+        <div class="mapphoto"><img src="img/front-real.webp" alt="Super Four shop front with its sign and parking" loading="lazy" width="768" height="560"></div>
+        <div class="mapbody">
+          <h3 data-i18n="findus">Find us</h3>
+          <p data-i18n="addr">{EN['addr']}</p>
+          <div class="hrs"></div>
+          <div class="status"><i></i><span></span></div>
+          <div class="mapphones"><a href="tel:+97460038642">6003 8642</a><a href="tel:+97477630749">7763 0749</a></div>
+          <div class="acts">
+            <a class="btn btn-fill" href="{MAP_DIR}" target="_blank" rel="noopener"><span data-i18n="dir">Get directions</span>{ARR}</a>
+            <a class="btn btn-line" href="https://wa.me/97460038642" target="_blank" rel="noopener">{WA_ICON}<span data-i18n="cta_wa">WhatsApp us</span></a>
+          </div>
+          <a class="lnk" href="{MAP_URL}" target="_blank" rel="noopener"><span data-i18n="maps">Open in Google Maps</span>{ARR}</a>
+        </div>
+      </div>
+    </div>'''
+
+
 def fill(body):
-    body = body.replace('{{FACTS}}', FACTS).replace('{{VISIT}}', VISIT).replace('{{ARR}}', ARR)
+    body = body.replace('{{FACTS}}', FACTS).replace('{{VISIT}}', VISIT).replace('{{MAP}}', MAP).replace('{{ARR}}', ARR)
     body = body.replace('{{WA_ICON}}', WA_ICON).replace('{{INFO}}', INFO_ICON).replace('{{PHONE}}', PHONE_ICON)
     return re.sub(r'\{\{t:(\w+)\}\}', lambda m: EN[m.group(1)], body)
 

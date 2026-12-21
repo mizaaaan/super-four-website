@@ -42,6 +42,7 @@ const T={
   /* call-to-action band */
   band_h:"Ready when <em>you are.</em>",band_p:"Call or message us and we'll tell you the price before we start.",
   pages:"Pages",contact:"Contact",
+  dir:"Get directions",map_t:"Super Four on Google Maps",of_loc_h:"Find the <em>shop</em>",of_loc_p:"Show the offer on your phone at the counter, or mention it on WhatsApp. Free parking right in front.",
   st_oil:"Engine oils",st_filters:"Filters, coolant & fluids",st_mech:"Pumps, belts & mechanical parts",st_used:"Used parts",
  },
  ar:{tagline:"للتجارة والخدمات",nav_home:"الرئيسية",nav_services:"الخدمات",nav_offers:"العروض",nav_prices:"الأسعار",nav_workshop:"الورشة",nav_parts:"قطع الغيار",nav_visit:"زورونا",call:"اتصل بنا",
@@ -78,6 +79,7 @@ const T={
   svc_typical:"أسعار العمل المعتادة",svc_book:"احجز عبر واتساب",svc_wa:"مرحباً سوبر فور، أريد حجز:",svc_from:"من",
   band_h:"نحن جاهزون <em>لخدمتك.</em>",band_p:"اتصل أو راسلنا ونخبرك بالسعر قبل أن نبدأ.",
   pages:"الصفحات",contact:"تواصل معنا",
+  dir:"الاتجاهات إلى المحل",map_t:"سوبر فور على خرائط جوجل",of_loc_h:"موقع <em>المحل</em>",of_loc_p:"اعرض العرض من هاتفك عند الحضور، أو اذكره على واتساب. مواقف مجانية أمام المحل.",
   st_oil:"زيوت المحركات",st_filters:"فلاتر وماء رديتر وزيوت",st_mech:"طرمبات وسيور وقطع ميكانيكية",st_used:"قطع مستعملة",
  }
 };

@@ -64,6 +64,7 @@ function applyLang(){
   $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   $$('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));
   $$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $$('[data-i18n-title]').forEach(e=>e.title=t(e.dataset.i18nTitle));
   $('#langBtn').textContent=L==='ar'?'EN':'ع';
   document.title=(TITLES[PAGE]||TITLES.home)[L];
   buildServices(); buildSvcTiles(); buildOffers(); buildHomeOffer(); buildMapBtns();

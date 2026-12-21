@@ -4,9 +4,13 @@
    all live in this one file. Every page reads from here.
    ============================================================ */
 
-/* ===== MAP LINK. Paste the shop's Google Maps link between the quotes (Share > Copy link).
-   While it is empty, the location buttons ask for the location on WhatsApp instead. */
-const MAP_URL='';
+/* ===== SHOP LOCATION. The pin on Google Maps (latitude, longitude).
+   To move the pin: open Google Maps, long-press the shop, copy the two numbers shown.
+   After changing them, run: python _build/build.py  (the page maps are built from these). */
+const MAP_LAT=25.323414, MAP_LNG=51.47286;
+/* The shop's Google Maps share link (opens the pin in the Maps app). */
+const MAP_URL='https://maps.app.goo.gl/weTSoj7bgRMmWDPa7';
+const MAP_DIR='https://www.google.com/maps/dir/?api=1&destination='+MAP_LAT+','+MAP_LNG;
 
 /* ===== PHONE / WHATSAPP (digits only, with country code) ===== */
 const WA='97460038642';
