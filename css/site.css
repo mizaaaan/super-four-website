@@ -369,8 +369,8 @@ html[dir=rtl] .wa{right:auto;left:22px}
 /* page banner (all pages except home) */
 .phero{position:relative;min-height:clamp(400px,56vh,580px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:calc(var(--hdr) + 60px) 0 clamp(44px,6vw,80px)}
 .phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 14s linear forwards}
-.phero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,6,6,.96) 0%,rgba(7,6,6,.82) 42%,rgba(7,6,6,.3) 100%),linear-gradient(0deg,rgba(7,6,6,1) 0%,rgba(7,6,6,0) 40%),linear-gradient(180deg,rgba(7,6,6,.7) 0%,rgba(7,6,6,0) 30%)}
-html[dir=rtl] .phero::after{background:linear-gradient(270deg,rgba(7,6,6,.96) 0%,rgba(7,6,6,.82) 42%,rgba(7,6,6,.3) 100%),linear-gradient(0deg,rgba(7,6,6,1) 0%,rgba(7,6,6,0) 40%),linear-gradient(180deg,rgba(7,6,6,.7) 0%,rgba(7,6,6,0) 30%)}
+.phero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,6,6,.96) 0%,rgba(7,6,6,.82) 42%,rgba(7,6,6,.3) 100%),linear-gradient(0deg,rgba(7,6,6,1) 0%,rgba(7,6,6,0) 40%),linear-gradient(180deg,rgba(7,6,6,.9) 0%,rgba(7,6,6,.55) 18%,rgba(7,6,6,0) 40%)}
+html[dir=rtl] .phero::after{background:linear-gradient(270deg,rgba(7,6,6,.96) 0%,rgba(7,6,6,.82) 42%,rgba(7,6,6,.3) 100%),linear-gradient(0deg,rgba(7,6,6,1) 0%,rgba(7,6,6,0) 40%),linear-gradient(180deg,rgba(7,6,6,.9) 0%,rgba(7,6,6,.55) 18%,rgba(7,6,6,0) 40%)}
 .crumbs{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
 .crumbs a{transition:color .25s}.crumbs a:hover{color:var(--amber)}
 .crumbs i{font-style:normal;opacity:.5}
@@ -486,5 +486,10 @@ html[dir=rtl] .svc-prices h4 a svg{transform:scaleX(-1)}
   .fbot{flex-direction:column}
 }
 @media (max-width:600px),(max-width:1100px) and (orientation:portrait){
-  .phero::after,html[dir=rtl] .phero::after{background:linear-gradient(0deg,rgba(7,6,6,.98) 0%,rgba(7,6,6,.86) 45%,rgba(7,6,6,.7) 100%)}
+  .phero::after,html[dir=rtl] .phero::after{background:linear-gradient(0deg,rgba(7,6,6,.98) 0%,rgba(7,6,6,.86) 45%,rgba(7,6,6,.72) 80%,rgba(7,6,6,.92) 100%)}
+}
+@media (max-width:600px){
+  .fgrid>.fcol:last-child{grid-column:1/-1}
+  .fcol .hrs{max-width:340px}
+  .vc{min-height:0}
 }
