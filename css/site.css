@@ -493,3 +493,78 @@ html[dir=rtl] .svc-prices h4 a svg{transform:scaleX(-1)}
   .fcol .hrs{max-width:340px}
   .vc{min-height:0}
 }
+
+/* =================== CLICKABLE OFFER CARDS =================== */
+.oc-link{color:inherit;transition:color .3s}
+.oc-link::after{content:"";position:absolute;inset:0;z-index:2}
+.oc:hover .oc-link{color:var(--amber)}
+.oc .btn,.oc .acts{position:relative;z-index:3}
+.oc-more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--amber)}
+.oc-more .arr{width:14px;height:14px;transition:transform .3s}
+.oc:hover .oc-more .arr{transform:translateX(4px)}
+html[dir=rtl] .oc-more .arr{transform:scaleX(-1)}
+html[dir=rtl] .oc:hover .oc-more .arr{transform:scaleX(-1) translateX(4px)}
+
+/* =================== OFFER DETAIL PAGES =================== */
+.odet{display:grid;grid-template-columns:1fr 390px;gap:clamp(32px,4vw,64px);align-items:start}
+.obox{position:sticky;top:calc(var(--hdr) + 24px)}
+.obox .oc:hover{transform:none}
+.obox .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:500}
+html[lang=ar] .obox .lbl{letter-spacing:0;font-size:13px}
+.obox .oc-price{margin-top:8px;border-top:0;padding-top:0}
+.obox .oc-price b{font-size:52px}
+.obox ul{margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.obox .btn+.btn{margin-top:10px}
+.obox .onote{font-size:12.5px;color:var(--dim);margin-top:16px;font-weight:300;line-height:1.55}
+.oinc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.oi{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);padding:26px 24px}
+.oi .n{flex:none;font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--amber);padding-top:4px}
+.oi h3{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:8px}
+.oi p{font-size:14.5px;color:var(--muted);font-weight:300}
+.oils{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.oil{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .5s var(--ease)}
+.oil:hover{border-color:var(--amber);transform:translateY(-4px)}
+.oil-img{aspect-ratio:3/4;overflow:hidden;background:#110d0c}
+.oil-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.oil:hover .oil-img img{transform:scale(1.04)}
+.oil b{padding:14px 16px 0;font-size:16px;font-weight:600}
+.oil span{padding:2px 16px 0;font-size:14px;color:var(--muted);text-align:start}
+.oil em{display:flex;align-items:center;gap:8px;margin-top:auto;padding:12px 16px 16px;font-style:normal;font-size:13px;font-weight:600;color:var(--amber)}
+.oil em .arr{width:14px;height:14px}
+html[dir=rtl] .oil em .arr{transform:scaleX(-1)}
+.osteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.osteps .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--amber);color:#140e0a;font-weight:700;font-size:17px;margin-bottom:20px}
+.osteps h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.osteps p{font-size:14.5px;color:#6e6461}
+.ophotos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.oph{position:relative;margin:0;height:clamp(240px,26vw,380px);overflow:hidden;background:#110d0c}
+.oph img{width:100%;height:100%;object-fit:cover}
+.oph figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(7,6,6,.92),rgba(7,6,6,0));font-size:13.5px;color:#e8e0dc}
+.ofaq{display:grid;gap:10px;max-width:900px}
+.ofaq details{background:var(--card);border:1px solid var(--line);transition:border-color .3s}
+.ofaq details[open]{border-color:#4a3e39}
+.ofaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 24px;font-size:16.5px;font-weight:500}
+.ofaq summary::-webkit-details-marker{display:none}
+.ofaq summary i{flex:none;position:relative;width:14px;height:14px}
+.ofaq summary i::before,.ofaq summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--amber);transition:transform .3s}
+.ofaq summary i::after{transform:rotate(90deg)}
+.ofaq details[open] summary i::after{transform:rotate(0)}
+.ofaq details p{padding:0 24px 22px;font-size:15px;color:var(--muted);font-weight:300;max-width:60em}
+.ogrid.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1100px){
+  .odet{grid-template-columns:1fr}
+  .obox{position:static;order:-1;max-width:560px}
+  .osteps{grid-template-columns:repeat(2,1fr)}
+  .ogrid.three{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .oinc{grid-template-columns:1fr}
+  .oils{grid-template-columns:repeat(2,1fr);gap:10px}
+  .oil b{font-size:15px;padding:12px 12px 0}.oil span{padding:2px 12px 0;font-size:13px}.oil em{padding:10px 12px 14px;font-size:12.5px}
+  .ophotos{grid-template-columns:1fr 1fr}
+  .oph:first-child{grid-column:1/-1}
+  .oph{height:200px}
+  .osteps{grid-template-columns:1fr}
+  .ofaq summary{padding:18px 18px;font-size:15.5px}
+  .ofaq details p{padding:0 18px 20px}
+}

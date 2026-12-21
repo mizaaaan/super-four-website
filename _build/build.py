@@ -243,23 +243,16 @@ def fill(body):
     return re.sub(r'\{\{t:(\w+)\}\}', lambda m: EN[m.group(1)], body)
 
 
-for name, path, key, img, hkey, pkey, desc in PAGES:
-    title = {'index': 'Super Four — Car Repair &amp; Spare Parts in Qatar'}.get(name) or \
-        re.sub(r'<.*?>', '', EN[key]) + ' — Super Four Car Repair, Qatar'
-    if name == 'parts':
-        title = 'Spare Parts — Super Four, Qatar'
-    if name == 'visit':
-        title = 'Visit Us — Super Four Car Repair, Qatar'
-    body = fill((ROOT / '_build/pages' / f'{name}.html').read_text(encoding='utf-8'))
+def write_page(name, path, nav, title, desc, img, top, body, attrs=''):
     page = '\n'.join([
         head(name, path, title, desc, img),
-        f'<body data-page="{"home" if name == "index" else name}">',
+        f'<body data-page="{"home" if nav == "index" else nav}"{attrs}>',
         '<div id="app">\n',
-        header(name),
-        banner(name, img, hkey, pkey) if img else '',
+        header(nav),
+        top,
         body,
-        BAND if name not in ('index', 'visit') else '',
-        footer(name),
+        BAND if nav not in ('index', 'visit') else '',
+        footer(nav),
         LIGHTBOX if name == 'workshop' else '',
         '</div>',
         f'<script src="js/data.js?v={VER}" defer></script>',
@@ -268,3 +261,38 @@ for name, path, key, img, hkey, pkey, desc in PAGES:
         '</body>\n</html>\n'])
     (ROOT / f'{name}.html').write_text(page, encoding='utf-8')
     print('built', f'{name}.html', len(page))
+
+
+for name, path, key, img, hkey, pkey, desc in PAGES:
+    title = {'index': 'Super Four — Car Repair &amp; Spare Parts in Qatar'}.get(name) or \
+        re.sub(r'<.*?>', '', EN[key]) + ' — Super Four Car Repair, Qatar'
+    if name == 'parts':
+        title = 'Spare Parts — Super Four, Qatar'
+    if name == 'visit':
+        title = 'Visit Us — Super Four Car Repair, Qatar'
+    body = fill((ROOT / '_build/pages' / f'{name}.html').read_text(encoding='utf-8'))
+    write_page(name, path, name, title, desc, img, banner(name, img, hkey, pkey) if img else '', body)
+
+
+# ---- one detail page per offer in js/data.js (page:'...'), all from _build/pages/offer.html.
+# The banner text below is the English fallback; site.js fills in the full page in either language.
+_data = (ROOT / 'js/data.js').read_text(encoding='utf-8')
+OFFER_PAGES = []
+for m in re.finditer(r"\{page:'([\w-]+)', img:'([\w-]+)'", _data):
+    rest = _data[m.end():]
+    OFFER_PAGES.append((m.group(1), m.group(2),
+                        re.search(r"t:'([^']*)'", rest).group(1), re.search(r"intro:'([^']*)'", rest).group(1)))
+offer_body = fill((ROOT / '_build/pages/offer.html').read_text(encoding='utf-8'))
+for slug, img, t, intro in OFFER_PAGES:
+    t_h, intro_h = html.escape(t), html.escape(intro)
+    top = f'''<section class="phero">
+  <img src="img/{img}.webp" alt="">
+  <div class="wrap">
+    <nav class="crumbs rv" aria-label="Breadcrumb"><a href="./" data-i18n="nav_home">Home</a><i>/</i><a href="offers" data-i18n="nav_offers">Offers</a><i>/</i><span data-of="t">{t_h}</span></nav>
+    <h1 class="rv" data-of="t">{t_h}</h1>
+    <p class="lead rv" data-of="intro">{intro_h}</p>
+  </div>
+</section>
+'''
+    write_page(slug, slug, 'offers', f'{t_h} offer — Super Four Car Repair, Qatar', intro_h, img, top, offer_body,
+               f' data-offer="{slug}"')

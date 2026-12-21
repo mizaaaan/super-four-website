@@ -66,7 +66,7 @@ function applyLang(){
   $$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
   $('#langBtn').textContent=L==='ar'?'EN':'ع';
   document.title=(TITLES[PAGE]||TITLES.home)[L];
-  buildServices(); buildSvcTiles(); buildOffers(); buildHomeOffer(); buildMapBtns();
+  buildServices(); buildSvcTiles(); buildOffers(); buildHomeOffer(); buildOfferPage(); buildMapBtns();
   buildPrices(); buildHomePrices(); buildGallery(); buildHomeGal(); buildHours(); buildTicker(); updateStatus();
   requestAnimationFrame(relayout);
 }
@@ -219,13 +219,17 @@ function offerParts(o){
     save:o.was?`<span class="oc-save"><span dir="ltr">${free?t('of_free'):'-'+pct+'%'}</span>${free?'':`<small>${t('of_save')}</small>`}</span>`:'',
     href:waLink(`${t('of_wa')} ${c.t} (${free?t('of_free'):o.now+' '+t('qar')})`)};
 }
+/* the title link stretches over the whole card (see .oc-link in the CSS); "Book this offer" stays on top and opens WhatsApp */
+const ocTitle=(o,p)=>o.page?`<a class="oc-link" href="${o.page}">${p.c.t}</a>`:p.c.t;
+const ocMore=o=>o.page?`<span class="oc-more">${t('od_details')}${ARR}</span>`:'';
+function offerCard(o){const p=offerParts(o);
+  return `<article class="oc rv${o.hot?' hot':''}"><div class="oc-img"><img src="img/${o.img}-s.webp" alt="" loading="lazy"><span class="oc-tag">${p.c.tag}</span>${p.save}</div>
+<div class="oc-body"><h3>${ocTitle(o,p)}</h3><ul>${p.c.items.map(i=>`<li>${TICK}<span>${i}</span></li>`).join('')}</ul>
+<div class="oc-price">${p.price}${p.was}</div>${ocMore(o)}
+<a class="btn ${o.hot?'btn-fill':'btn-line'}" href="${p.href}" target="_blank" rel="noopener"><span>${t('of_book')}</span>${ARR}</a></div></article>`}
 function buildOffers(){
   const box=$('#ogrid');if(!box)return;
-  box.innerHTML=OFFERS.map(o=>{const p=offerParts(o);
-    return `<article class="oc rv${o.hot?' hot':''}"><div class="oc-img"><img src="img/${o.img}-s.webp" alt="" loading="lazy"><span class="oc-tag">${p.c.tag}</span>${p.save}</div>
-<div class="oc-body"><h3>${p.c.t}</h3><ul>${p.c.items.map(i=>`<li>${TICK}<span>${i}</span></li>`).join('')}</ul>
-<div class="oc-price">${p.price}${p.was}</div>
-<a class="btn ${o.hot?'btn-fill':'btn-line'}" href="${p.href}" target="_blank" rel="noopener"><span>${t('of_book')}</span>${ARR}</a></div></article>`}).join('');
+  box.innerHTML=OFFERS.map(offerCard).join('');
   observe($$('.oc',box));
 }
 function buildHomeOffer(){
@@ -233,11 +237,40 @@ function buildHomeOffer(){
   const o=OFFERS.find(x=>x.hot)||OFFERS[0];if(!o){box.closest('section').hidden=true;return}
   const p=offerParts(o);
   box.innerHTML=`<article class="oc hot ofeat"><div class="oc-img rimg"><img src="img/${o.img}.webp" alt="" loading="lazy"><span class="oc-tag">${p.c.tag}</span>${p.save}</div>
-<div class="oc-body"><h3>${p.c.t}</h3><ul>${p.c.items.map(i=>`<li>${TICK}<span>${i}</span></li>`).join('')}</ul>
-<div class="oc-price">${p.price}${p.was}</div>
+<div class="oc-body"><h3>${ocTitle(o,p)}</h3><ul>${p.c.items.map(i=>`<li>${TICK}<span>${i}</span></li>`).join('')}</ul>
+<div class="oc-price">${p.price}${p.was}</div>${ocMore(o)}
 <div class="acts"><a class="btn btn-fill" href="${p.href}" target="_blank" rel="noopener"><span>${t('of_book')}</span>${ARR}</a>
 <a class="btn btn-ghost" href="offers"><span>${t('more_offers')}</span>${ARR}</a></div></div></article>`;
   observe($$('.rimg',box));
+}
+
+/* ================= OFFER DETAIL pages (oil-change, ac-service, ...) ================= */
+const OFFER_CAPS={'oil-filters':['Genuine oil filters in stock','فلاتر زيت أصلية متوفرة']};
+function buildOfferPage(){
+  const slug=document.body.dataset.offer;if(!slug)return;
+  const o=OFFERS.find(x=>x.page===slug);if(!o)return;
+  const p=offerParts(o),c=p.c,main=$('#app');
+  $$('[data-of]').forEach(e=>e.textContent=c[e.dataset.of]);
+  document.title=`${c.t} — ${TITLES.offers[L].split(' — ')[1]}`;
+  $('#oInc').innerHTML=c.inc.map(([h,d],i)=>`<div class="oi rv"><span class="n">0${i+1}</span><div><h3>${h}</h3><p>${d}</p></div></div>`).join('');
+  $('#oBox').innerHTML=`<div class="oc hot"><div class="oc-img"><img src="img/${o.img}-s.webp" alt=""><span class="oc-tag">${c.tag}</span>${p.save}</div>
+<div class="oc-body"><span class="lbl">${t('od_price')}</span><div class="oc-price">${p.price}${p.was}</div>
+<ul>${c.items.map(i=>`<li>${TICK}<span>${i}</span></li>`).join('')}</ul>
+<a class="btn btn-fill" href="${p.href}" target="_blank" rel="noopener"><span>${t('of_book')}</span>${ARR}</a>
+<a class="btn btn-line" href="tel:+97460038642"><span>${t('call')}</span>${ARR}</a>
+<p class="onote">${t('od_note')}</p></div></div>`;
+  const oils=$('#oils');
+  if(o.options==='OILS'&&typeof OILS!=='undefined'){oils.hidden=false;
+    $('#oOils').innerHTML=OILS.map(([img,b,g,bar])=>`<a class="oil rv" href="${waLink(`${t('od_oil_wa')} ${b} ${g}`)}" target="_blank" rel="noopener">
+<div class="oil-img"><img src="img/${img}.webp" alt="${b} ${g}" loading="lazy"></div><b>${L==='ar'?bar:b}</b><span dir="ltr">${g}</span><em>${t('od_ask')}${ARR}</em></a>`).join('')}
+  else oils.hidden=true;
+  $('#oSteps').innerHTML=[[t('od_s1t'),t('od_s1d')],[t('od_s2t'),t('od_s2d')],...c.steps]
+    .map(([h,d],i)=>`<li class="rv"><span class="n">${i+1}</span><h3>${h}</h3><p>${d}</p></li>`).join('');
+  $('#oPhotos').innerHTML=o.photos.map(img=>{const g=GALLERY.find(x=>x[0]===img),cap=g?(L==='ar'?g[3]:g[2]):(OFFER_CAPS[img]||[])[L==='ar'?1:0]||'';
+    return `<figure class="oph rv"><img src="img/${img}${g?'-s':''}.webp" alt="${cap}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`}).join('');
+  $('#oFaq').innerHTML=c.faq.map(([q,a])=>`<details class="rv"><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
+  $('#oMore').innerHTML=OFFERS.filter(x=>x!==o).map(offerCard).join('');
+  observe($$('.rv:not(.in)',main));
 }
 
 /* ================= map / location buttons ================= */

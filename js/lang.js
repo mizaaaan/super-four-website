@@ -42,6 +42,10 @@ const T={
   /* call-to-action band */
   band_h:"Ready when <em>you are.</em>",band_p:"Call or message us and we'll tell you the price before we start.",
   pages:"Pages",contact:"Contact",
+  od_inc:"What's <em>included</em>",od_price:"Package price",od_note:"Prices in Qatari riyals. The final price can vary with the car model; we confirm it on WhatsApp before you come.",
+  od_how:"How it <em>works</em>",od_s1t:"Book on WhatsApp",od_s1d:"Send your car model and year. We confirm the price and the time.",od_s2t:"Drive in",od_s2d:"Come during opening hours. Free parking right in front of the shop.",
+  od_oils:"Choose your <em>oil</em>",od_oils_p:"Real oils from our shelf, each with a matching filter. Tap one to ask for it on WhatsApp.",od_oil_wa:"Hello Super Four, I'd like the oil change package with this oil:",od_ask:"Ask on WhatsApp",
+  od_faq:"Good to <em>know</em>",od_more:"More <em>offers</em>",od_details:"See package details",od_all:"All offers",
   st_oil:"Engine oils",st_filters:"Filters, coolant & fluids",st_mech:"Pumps, belts & mechanical parts",st_used:"Used parts",
  },
  ar:{tagline:"للتجارة والخدمات",nav_home:"الرئيسية",nav_services:"الخدمات",nav_offers:"العروض",nav_prices:"الأسعار",nav_workshop:"الورشة",nav_parts:"قطع الغيار",nav_visit:"زورونا",call:"اتصل بنا",
@@ -78,6 +82,10 @@ const T={
   svc_typical:"أسعار العمل المعتادة",svc_book:"احجز عبر واتساب",svc_wa:"مرحباً سوبر فور، أريد حجز:",svc_from:"من",
   band_h:"نحن جاهزون <em>لخدمتك.</em>",band_p:"اتصل أو راسلنا ونخبرك بالسعر قبل أن نبدأ.",
   pages:"الصفحات",contact:"تواصل معنا",
+  od_inc:"ماذا <em>تشمل</em> الباقة",od_price:"سعر الباقة",od_note:"الأسعار بالريال القطري. قد يختلف السعر النهائي حسب نوع السيارة، ونؤكده لك على واتساب قبل حضورك.",
+  od_how:"كيف <em>تتم</em> الخدمة",od_s1t:"احجز على واتساب",od_s1d:"أرسل نوع السيارة وسنة الصنع، ونؤكد لك السعر والموعد.",od_s2t:"تفضّل بالحضور",od_s2d:"تفضّل خلال ساعات العمل. مواقف مجانية أمام المحل مباشرة.",
+  od_oils:"اختر <em>زيتك</em>",od_oils_p:"زيوت حقيقية من رفوفنا، ولكل منها فلتر مناسب. اضغط على أي زيت لتطلبه على واتساب.",od_oil_wa:"مرحباً سوبر فور، أريد باقة تغيير الزيت مع هذا الزيت:",od_ask:"اسأل على واتساب",
+  od_faq:"معلومات <em>تهمك</em>",od_more:"عروض <em>أخرى</em>",od_details:"تفاصيل الباقة",od_all:"كل العروض",
   st_oil:"زيوت المحركات",st_filters:"فلاتر وماء رديتر وزيوت",st_mech:"طرمبات وسيور وقطع ميكانيكية",st_used:"قطع مستعملة",
  }
 };
