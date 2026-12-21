@@ -267,7 +267,9 @@ function buildOfferPage(){
   else oils.hidden=true;
   $('#oSteps').innerHTML=[[t('od_s1t'),t('od_s1d')],[t('od_s2t'),t('od_s2d')],...c.steps]
     .map(([h,d],i)=>`<li class="rv"><span class="n">${i+1}</span><h3>${h}</h3><p>${d}</p></li>`).join('');
-  $('#oPhotos').innerHTML=o.photos.map(img=>{const g=GALLERY.find(x=>x[0]===img),cap=g?(L==='ar'?g[3]:g[2]):(OFFER_CAPS[img]||[])[L==='ar'?1:0]||'';
+  const phSec=$('#oPhotos').closest('section'); phSec.hidden=!o.photos;
+  phSec.nextElementSibling.classList.toggle('tight',!!o.photos);  /* no strip: the FAQ needs its own top space */
+  $('#oPhotos').innerHTML=(o.photos||[]).map(img=>{const g=GALLERY.find(x=>x[0]===img),cap=g?(L==='ar'?g[3]:g[2]):(OFFER_CAPS[img]||[])[L==='ar'?1:0]||'';
     return `<figure class="oph rv"><img src="img/${img}${g?'-s.webp':'.webp?v=2'}" alt="${cap}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`}).join('');
   $('#oFaq').innerHTML=c.faq.map(([q,a])=>`<details class="rv"><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
   $('#oMore').innerHTML=OFFERS.filter(x=>x!==o).map(offerCard).join('');

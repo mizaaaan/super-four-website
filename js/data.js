@@ -19,10 +19,10 @@ const WA='97460038642';
    page: the address of the offer's own detail page (for example offers -> oil-change).
      If you add a new offer, also add it to SUBPAGES in _build/build.py and run the build.
    intro, inc (what's included), steps, faq: the text on the detail page.
-   photos: three photo names shown on the detail page. */
+   photos: three photo names shown on the detail page (leave it out to show no photo strip). */
 const OFFERS=[
  {page:'oil-change', img:'oil-wall', hot:true, was:180, now:129, from:true,
-  photos:['oil-filters','oil-drain','fluids'], options:'OILS',
+  options:'OILS',
   en:{tag:'Most popular', t:'Oil change package', items:['Engine oil (up to 4 litres)','New oil filter','Fitting labour included','Free 20-point check'],
    intro:'Engine oil, a new oil filter and the fitting labour in one price, plus a free 20-point check. Most cars are done while you wait.',
    inc:[['Engine oil, up to 4 litres','Genuine Toyota, Lexus, Nissan and Honda oils or QATOL, in the grade your engine needs.'],
