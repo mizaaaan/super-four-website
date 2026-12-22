@@ -11,8 +11,8 @@ const MAP_URL='https://maps.app.goo.gl/weTSoj7bgRMmWDPa7';
 /* ===== PHONE / WHATSAPP (digits only, with country code) ===== */
 const WA='97460038642';
 
-/* ===== OFFERS — DEMO CONTENT. Change prices here when the client confirms them. =====
-   was: normal price, now: offer price (0 = FREE). hot: true highlights the card
+/* ===== OFFERS. The oil change price is confirmed; the A/C, brake and diagnostic prices are still DEMO. =====
+   was: normal price (leave it out to show no discount), now: offer price (0 = FREE). hot: true highlights the card
    (the first "hot" offer is also shown on the home page).
    img: a photo name from the img/ folder. To remove an offer, delete its block.
    from: true shows "From" before the price (the price depends on a choice, like the oil).
@@ -21,7 +21,7 @@ const WA='97460038642';
    intro, inc (what's included), steps, faq: the text on the detail page.
    photos: three photo names shown on the detail page (leave it out to show no photo strip). */
 const OFFERS=[
- {page:'oil-change', img:'oil-wall', hot:true, was:180, now:129, from:true,
+ {page:'oil-change', img:'oil-wall', hot:true, now:70, from:true,
   options:'OILS',
   en:{tag:'Most popular', t:'Oil change package', items:['Engine oil (up to 4 litres)','New oil filter','Fitting labour included','Free 20-point check'],
    intro:'Engine oil, a new oil filter and the fitting labour in one price, plus a free 20-point check. Most cars are done while you wait.',
@@ -107,18 +107,20 @@ const OFFERS=[
         ['هل تمسحون ضوء التحذير؟','نعم، بعد إصلاح العطل حتى لا يعود الضوء.']]}},
 ];
 
-/* ===== OILS on the oil change page — DEMO PRICES, confirm with the client =====
+/* ===== OILS on the oil change page — prices from the client's note, 23 December 2026 =====
    photo, brand, grade, brand in Arabic, package price in QAR (oil up to 4 L + matching filter + labour).
+   No photo yet? Leave it as '' and the card shows the oil grade instead.
    The cheapest price here should match "now" of the oil change offer above. */
 const OILS=[
- ['oil-qatol-20w50','QATOL Tierra ML','20W-50 SL','قطول تييرا ML',129],
- ['oil-nissan-20w50','Nissan','20W-50 SN','نيسان',139],
- ['oil-toyota-10w30','Toyota','10W-30 SN','تويوتا',149],
- ['oil-qatol-5w30','QATOL Tierra ST','5W-30 SP','قطول تييرا ST',159],
- ['oil-nissan-5w30','Nissan','5W-30 SP Fully synthetic','نيسان',179],
- ['oil-toyota-5w30','Toyota','5W-30 SP Synthetic','تويوتا',179],
- ['oil-honda','Honda','5W-30 SP Synthetic','هوندا',179],
- ['oil-lexus-5w40','Lexus','5W-40 SP Synthetic','لكزس',199],
+ ['oil-qatol-20w50','QATOL Tierra ML','20W-50 SL','قطول تييرا ML',70],
+ ['oil-qatol-5w30','QATOL Tierra ST','5W-30 SP','قطول تييرا ST',85],
+ ['oil-nissan-20w50','Nissan','20W-50 SN','نيسان',100],
+ ['oil-toyota-10w30','Toyota','10W-30 SN','تويوتا',105],
+ ['','Toyota','20W-50','تويوتا',105],
+ ['oil-honda','Honda','5W-30 SP Synthetic','هوندا',120],
+ ['oil-lexus-5w40','Lexus','5W-40 SP Synthetic','لكزس',120],
+ ['oil-nissan-5w30','Nissan','5W-30 SP Fully synthetic','نيسان',125],
+ ['oil-toyota-5w30','Toyota','5W-30 SP Synthetic','تويوتا',130],
 ];
 
 /* ===== PRICE LIST: [group, English name, Arabic name, price in QAR] =====

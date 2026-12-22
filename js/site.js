@@ -267,7 +267,7 @@ function buildOfferPage(){
   const oils=$('#oils');
   if(o.options==='OILS'&&typeof OILS!=='undefined'){oils.hidden=false;
     $('#oOils').innerHTML=OILS.map(([img,b,g,bar,pr])=>`<a class="oil rv" href="${waLink(`${t('od_oil_wa')} ${b} ${g} (${pr} ${t('qar')})`)}" target="_blank" rel="noopener">
-<div class="oil-img"><img src="img/${img}.webp?v=2" alt="${b} ${g}" loading="lazy"></div><b>${L==='ar'?bar:b}</b><span dir="ltr">${g}</span>
+<div class="oil-img">${img?`<img src="img/${img}.webp?v=2" alt="${b} ${g}" loading="lazy">`:`<div class="oil-ph" dir="ltr" aria-hidden="true">${g.split(' ')[0]}</div>`}</div><b>${L==='ar'?bar:b}</b><span dir="ltr">${g}</span>
 <div class="oil-pr"><small>${t('od_pkg')}</small><strong>${pr}<i>${t('qar')}</i></strong></div><em>${t('od_ask')}${ARR}</em></a>`).join('')}
   else oils.hidden=true;
   $('#oSteps').innerHTML=[[t('od_s1t'),t('od_s1d')],[t('od_s2t'),t('od_s2d')],...c.steps]
