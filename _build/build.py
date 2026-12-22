@@ -58,7 +58,7 @@ def href(name):
 VER = hashlib.md5(b''.join((ROOT / f).read_bytes() for f in ['css/site.css', 'js/data.js', 'js/lang.js', 'js/site.js'])).hexdigest()[:8]
 
 JSONLD = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=2","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},"geo":{"@type":"GeoCoordinates","latitude":%s,"longitude":%s},"hasMap":"%s",
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png?v=2","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=3","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},"geo":{"@type":"GeoCoordinates","latitude":%s,"longitude":%s},"hasMap":"%s",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"21:30"}]}
 </script>''' % (BASE, BASE, BASE, MAP_LAT, MAP_LNG, MAP_LINK)
 
@@ -80,7 +80,7 @@ def head(name, path, title, desc, img):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}img/og-image.jpg?v=2">
+<meta property="og:image" content="{BASE}img/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Super Four workshop and spare parts shop at night">
@@ -89,7 +89,7 @@ def head(name, path, title, desc, img):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="img/logo-mark.svg">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +112,7 @@ def header(name):
         for i, (n, _, k, *_) in enumerate(PAGES))
     return f'''<header id="hdr">
   <a href="./" class="brand" aria-label="Super Four for Trading &amp; Services, home">
-    <img src="img/logo.svg" alt="" width="70" height="59">
+    <img src="img/logo.svg?v=2" alt="" width="70" height="59">
     <span class="bname"><b>SUPER <i>FOUR</i></b><small data-i18n="tagline">Trading &amp; Services</small></span>
   </a>
   <nav class="tabs" id="tabs" aria-label="Main">
@@ -190,7 +190,7 @@ def footer(name):
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <img class="flogo" src="img/logo.svg" alt="Super Four logo" width="110" height="93" loading="lazy">
+        <img class="flogo" src="img/logo.svg?v=2" alt="Super Four logo" width="110" height="93" loading="lazy">
         <div class="legal"><b data-i18n="legal">{EN['legal']}</b><span data-i18n="legal2">{EN['legal2']}</span></div>
       </div>
       <div class="fcol">
