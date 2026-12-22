@@ -58,14 +58,14 @@ def href(name):
 VER = hashlib.md5(b''.join((ROOT / f).read_bytes() for f in ['css/site.css', 'js/data.js', 'js/lang.js', 'js/site.js'])).hexdigest()[:8]
 
 JSONLD = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png?v=2","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=3","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},"geo":{"@type":"GeoCoordinates","latitude":%s,"longitude":%s},"hasMap":"%s",
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Super Four for Trading and Services","alternateName":"سوبر فور للتجارة والخدمات","url":"%s","logo":"%simg/icon-512.png?v=2","telephone":["+97460038642","+97477630749"],"image":"%simg/og-image.jpg?v=4","priceRange":"QAR","address":{"@type":"PostalAddress","addressCountry":"QA"},"geo":{"@type":"GeoCoordinates","latitude":%s,"longitude":%s},"hasMap":"%s",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"21:30"}]}
 </script>''' % (BASE, BASE, BASE, MAP_LAT, MAP_LNG, MAP_LINK)
 
 
 def head(name, path, title, desc, img):
     url = BASE + path
-    preload = preload_tag('front-night', '?v=2') if name == 'index' else preload_tag(img, '?v=2' if img == 'front-day' else '')
+    preload = preload_tag('front-night', '?v=3') if name == 'index' else preload_tag(img, '?v=3' if img == 'front-day' else '')
     return f'''<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -80,7 +80,7 @@ def head(name, path, title, desc, img):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}img/og-image.jpg?v=3">
+<meta property="og:image" content="{BASE}img/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Super Four workshop and spare parts shop at night">
@@ -146,19 +146,19 @@ def photo(img, ver=''):
     """src/srcset/sizes attributes for a full-width photo."""
     if not (ROOT / f'img/{img}-m.webp').exists():
         return f'src="img/{img}.webp{ver}"'
-    return f'src="img/{img}.webp{ver}" srcset="img/{img}-m.webp 1024w, img/{img}.webp{ver} 1536w" sizes="{SIZES}"'
+    return f'src="img/{img}.webp{ver}" srcset="img/{img}-m.webp{ver} 1024w, img/{img}.webp{ver} 1536w" sizes="{SIZES}"'
 
 
 def preload_tag(img, ver=''):
     if not (ROOT / f'img/{img}-m.webp').exists():
         return f'<link rel="preload" as="image" href="img/{img}.webp{ver}" fetchpriority="high">'
     return (f'<link rel="preload" as="image" href="img/{img}.webp{ver}" '
-            f'imagesrcset="img/{img}-m.webp 1024w, img/{img}.webp{ver} 1536w" imagesizes="{SIZES}" fetchpriority="high">')
+            f'imagesrcset="img/{img}-m.webp{ver} 1024w, img/{img}.webp{ver} 1536w" imagesizes="{SIZES}" fetchpriority="high">')
 
 
 def banner(name, img, hkey, pkey):
     pos = ' style="object-position:85% 35%"' if img == 'front-day' else ''
-    ver = '?v=2' if img == 'front-day' else ''
+    ver = '?v=3' if img == 'front-day' else ''
     return f'''<section class="phero">
   <img {photo(img, ver)} alt=""{pos} fetchpriority="high">
   <div class="wrap">
@@ -254,7 +254,7 @@ VISIT = f'''<div class="visit">
           {ARR}</a>
       </div>
       <div class="vc photo-card rv">
-        <img src="img/front-day-s.webp?v=2" alt="Super Four shop front in daylight with parking" loading="lazy">
+        <img src="img/front-day-s.webp?v=3" alt="Super Four shop front in daylight with parking" loading="lazy">
         <div class="ov">
           <h3 data-i18n="findus">Find us</h3>
           <p data-i18n="addr">{EN['addr']}</p>
